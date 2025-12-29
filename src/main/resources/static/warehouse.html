@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仓库管理</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+        .container { margin-top: 20px; }
+        .search-bar { margin-bottom: 15px; }
+        .modal-body { padding: 20px; }
+        .table th { text-align: center; }
+        .table td { vertical-align: middle; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 搜索栏 + 新增按钮 -->
+        <div class="search-bar row">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text" id="searchKeyword" class="form-control" placeholder="输入仓库编号/厂商编号搜索">
+                    <span class="input-group-btn">
+                        <button class="btn btn-primary" onclick="searchWarehouse()">搜索</button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <button class="btn btn-success" data-toggle="modal" data-target="#addModal">新增仓库记录</button>
+            </div>
+        </div>
+
+        <!-- 仓库列表表格（匹配CK表字段） -->
+        <table class="table table-bordered table-hover">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>仓库编号</th>
+                    <th>厂商编号</th>
+                    <th>进货车辆数</th>
+                    <th>出货车辆数</th>
+                    <th>库存车辆数</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="warehouseTable">
+                <!-- JS动态渲染数据 -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 新增仓库模态框（匹配CK表字段） -->
+    <div class="modal fade" id="addModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">新增仓库记录</h4>
+                </div>
+                <form id="addForm" novalidate>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="addCkNo">仓库编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addCkNo" name="ckNo" required placeholder="如：CK001">
+                        </div>
+                        <div class="form-group">
+                            <label for="addCsNo">厂商编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addCsNo" name="csNo" required placeholder="如：CS001（需匹配厂商表）">
+                        </div>
+                        <div class="form-group">
+                            <label for="addIntAmount">进货车辆数 <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="addIntAmount" name="intAmount" min="1" required placeholder="≥1的整数">
+                        </div>
+                        <div class="form-group">
+                            <label for="addOutAmount">出货车辆数 <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="addOutAmount" name="outAmount" min="0" required placeholder="≥0的整数">
+                        </div>
+                        <div class="form-group">
+                            <label for="addRemainAmount">库存车辆数 <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="addRemainAmount" name="remainAmount" readonly placeholder="自动计算（进货-出货）">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-success" onclick="addWarehouse()">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑仓库模态框（匹配CK表字段） -->
+    <div class="modal fade" id="updateModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">编辑仓库记录</h4>
+                </div>
+                <form id="updateForm" novalidate>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="updateCkNo">仓库编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateCkNo" name="ckNo" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateCsNo">厂商编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateCsNo" name="csNo" required placeholder="如：CS001（需匹配厂商表）">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateIntAmount">进货车辆数 <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="updateIntAmount" name="intAmount" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateOutAmount">出货车辆数 <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="updateOutAmount" name="outAmount" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateRemainAmount">库存车辆数 <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="updateRemainAmount" name="remainAmount" readonly>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="updateWarehouse()">保存修改</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载初始化
+        $(function () {
+            loadAllWarehouses();
+            $('form').on('submit', function (e) { e.preventDefault(); });
+            // 监听进货/出货输入，自动计算库存
+            $("#addIntAmount, #addOutAmount").on('input', calcRemain);
+            $("#updateIntAmount, #updateOutAmount").on('input', calcRemainUpdate);
+        });
+
+        // 计算库存（新增模态框）
+        function calcRemain() {
+            let intAmt = parseInt($("#addIntAmount").val()) || 0;
+            let outAmt = parseInt($("#addOutAmount").val()) || 0;
+            $("#addRemainAmount").val(intAmt - outAmt);
+        }
+
+        // 计算库存（编辑模态框）
+        function calcRemainUpdate() {
+            let intAmt = parseInt($("#updateIntAmount").val()) || 0;
+            let outAmt = parseInt($("#updateOutAmount").val()) || 0;
+            $("#updateRemainAmount").val(intAmt - outAmt);
+        }
+
+        // 1. 查询所有仓库
+        function loadAllWarehouses() {
+            $.get("/api/warehouse/list", function (data) {
+                let html = "";
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        html += `<tr>
+                            <td>${item.ckNo || ""}</td>
+                            <td>${item.csNo || ""}</td>
+                            <td>${item.intAmount || 0}</td>
+                            <td>${item.outAmount || 0}</td>
+                            <td>${item.remainAmount || 0}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="toUpdate('${item.ckNo}')">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteWarehouse('${item.ckNo}')">删除</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else {
+                    html = `<tr><td colspan="6" class="text-center">暂无仓库数据</td></tr>`;
+                }
+                $("#warehouseTable").html(html);
+            }).fail(function (xhr) {
+                alert("查询失败：" + xhr.responseText);
+            });
+        }
+
+        // 2. 新增仓库
+        function addWarehouse() {
+            let addForm = document.getElementById("addForm");
+            if (!addForm.checkValidity()) {
+                addForm.reportValidity();
+                return;
+            }
+
+            let warehouse = {
+                ckNo: $("#addCkNo").val().trim(),
+                csNo: $("#addCsNo").val().trim(),
+                intAmount: parseInt($("#addIntAmount").val()) || 0,
+                outAmount: parseInt($("#addOutAmount").val()) || 0,
+                remainAmount: parseInt($("#addRemainAmount").val()) || 0
+            };
+
+            if (warehouse.remainAmount < 0) {
+                alert("库存不能为负数！请调整进货/出货数");
+                return;
+            }
+
+            $.ajax({
+                url: "/api/warehouse/add",
+                type: "POST",
+                contentType: "application/json;charset=UTF-8",
+                data: JSON.stringify(warehouse),
+                success: function (res) {
+                    alert(res);
+                    $("#addModal").modal("hide");
+                    loadAllWarehouses();
+                    addForm.reset();
+                },
+                error: function (xhr) {
+                    alert("新增失败：" + xhr.responseText);
+                }
+            });
+        }
+
+        // 3. 搜索仓库
+        function searchWarehouse() {
+            let keyword = $("#searchKeyword").val().trim();
+            if (!keyword) {
+                loadAllWarehouses();
+                return;
+            }
+
+            $.get("/api/warehouse/search", { keyword: keyword }, function (data) {
+                let html = "";
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        html += `<tr>
+                            <td>${item.ckNo || ""}</td>
+                            <td>${item.csNo || ""}</td>
+                            <td>${item.intAmount || 0}</td>
+                            <td>${item.outAmount || 0}</td>
+                            <td>${item.remainAmount || 0}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="toUpdate('${item.ckNo}')">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteWarehouse('${item.ckNo}')">删除</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else {
+                    html = `<tr><td colspan="6" class="text-center">未找到匹配数据</td></tr>`;
+                }
+                $("#warehouseTable").html(html);
+            }).fail(function (xhr) {
+                alert("搜索失败：" + xhr.responseText);
+            });
+        }
+
+        // 4. 编辑仓库-回显数据
+        function toUpdate(ckNo) {
+            $.get(`/api/warehouse/${ckNo}`, function (data) {
+                $("#updateCkNo").val(data.ckNo || "");
+                $("#updateCsNo").val(data.csNo || "");
+                $("#updateIntAmount").val(data.intAmount || 0);
+                $("#updateOutAmount").val(data.outAmount || 0);
+                $("#updateRemainAmount").val(data.remainAmount || 0);
+                $("#updateModal").modal("show");
+            }).fail(function (xhr) {
+                alert("获取数据失败：" + xhr.responseText);
+            });
+        }
+
+        // 5. 编辑仓库-保存修改
+        function updateWarehouse() {
+            let updateForm = document.getElementById("updateForm");
+            if (!updateForm.checkValidity()) {
+                updateForm.reportValidity();
+                return;
+            }
+
+            let warehouse = {
+                ckNo: $("#updateCkNo").val().trim(),
+                csNo: $("#updateCsNo").val().trim(),
+                intAmount: parseInt($("#updateIntAmount").val()) || 0,
+                outAmount: parseInt($("#updateOutAmount").val()) || 0,
+                remainAmount: parseInt($("#updateRemainAmount").val()) || 0
+            };
+
+            if (warehouse.remainAmount < 0) {
+                alert("库存不能为负数！请调整进货/出货数");
+                return;
+            }
+
+            $.ajax({
+                url: "/api/warehouse/update",
+                type: "PUT",
+                contentType: "application/json;charset=UTF-8",
+                data: JSON.stringify(warehouse),
+                success: function (res) {
+                    alert(res);
+                    $("#updateModal").modal("hide");
+                    loadAllWarehouses();
+                },
+                error: function (xhr) {
+                    alert("更新失败：" + xhr.responseText);
+                }
+            });
+        }
+
+        // 6. 删除仓库
+        function deleteWarehouse(ckNo) {
+            if (confirm("确定删除该仓库记录吗？")) {
+                $.ajax({
+                    url: `/api/warehouse/${ckNo}`,
+                    type: "DELETE",
+                    success: function (res) {
+                        alert(res);
+                        loadAllWarehouses();
+                    },
+                    error: function (xhr) {
+                        alert("删除失败：" + xhr.responseText);
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

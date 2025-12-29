@@ -1,0 +1,330 @@
+2025-12-29 19:26:49 [main] INFO  com.example.carmanager.CarManagerApplication - Starting CarManagerApplication using Java 1.8.0_472 on LAPTOP-MKLO180K with PID 39588 (D:\car-manager\target\classes started by 33101 in D:\car-manager)
+2025-12-29 19:26:49 [main] INFO  com.example.carmanager.CarManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-29 19:26:50 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-29 19:26:50 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-29 19:26:50 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2025-12-29 19:26:50 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-29 19:26:50 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1675 ms
+2025-12-29 19:26:51 [main] INFO  o.s.b.a.web.servlet.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2025-12-29 19:26:51 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2025-12-29 19:26:51 [main] INFO  com.example.carmanager.CarManagerApplication - Started CarManagerApplication in 2.508 seconds (JVM running for 2.825)
+2025-12-29 19:27:05 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-29 19:27:05 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-29 19:27:05 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-12-29 19:27:08 [http-nio-8080-exec-4] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=ware1
+2025-12-29 19:27:08 [http-nio-8080-exec-4] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-29 19:27:08 [http-nio-8080-exec-4] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [674e74df-21c5-48ab-8f00-c508ac6f5ca1] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 19:27:08 [http-nio-8080-exec-4] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:60403/*.*.56.108:26000] Connection is established. ID: 674e74df-21c5-48ab-8f00-c508ac6f5ca1
+2025-12-29 19:27:08 [http-nio-8080-exec-4] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 674e74df-21c5-48ab-8f00-c508ac6f5ca1
+2025-12-29 19:27:08 [http-nio-8080-exec-4] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-29 19:27:08 [http-nio-8080-exec-4] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=ware1，role=WAREHOUSE
+2025-12-29 19:27:08 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [c1a25615-8c62-4135-9ba4-ad4bceecbb56] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 19:27:08 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:60404/*.*.56.108:26000] Connection is established. ID: c1a25615-8c62-4135-9ba4-ad4bceecbb56
+2025-12-29 19:27:08 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: c1a25615-8c62-4135-9ba4-ad4bceecbb56
+2025-12-29 19:27:08 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [febe1c56-bc0f-42b9-a3f0-c5f2ed44a4fa] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 19:27:08 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:60405/*.*.56.108:26000] Connection is established. ID: febe1c56-bc0f-42b9-a3f0-c5f2ed44a4fa
+2025-12-29 19:27:08 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: febe1c56-bc0f-42b9-a3f0-c5f2ed44a4fa
+2025-12-29 19:27:09 [http-nio-8080-exec-8] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=ware1，role=WAREHOUSE
+2025-12-29 19:27:09 [http-nio-8080-exec-7] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 19:27:09 [http-nio-8080-exec-1] INFO  c.e.carmanager.controller.WarehouseController - 查询库存列表（关联CAR/CS/CK表）
+2025-12-29 19:27:11 [http-nio-8080-exec-6] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 19:27:31 [http-nio-8080-exec-10] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=cs001
+2025-12-29 19:27:31 [http-nio-8080-exec-10] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=cs001，role=MANUFACTURER
+2025-12-29 19:27:32 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=cs001，role=MANUFACTURER
+2025-12-29 19:31:34 [main] INFO  com.example.carmanager.CarManagerApplication - Starting CarManagerApplication using Java 1.8.0_472 on LAPTOP-MKLO180K with PID 40276 (D:\car-manager\target\classes started by 33101 in D:\car-manager)
+2025-12-29 19:31:34 [main] INFO  com.example.carmanager.CarManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-29 19:31:35 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-29 19:31:35 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-29 19:31:35 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2025-12-29 19:31:35 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-29 19:31:35 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1342 ms
+2025-12-29 19:31:36 [main] INFO  o.s.b.a.web.servlet.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2025-12-29 19:31:36 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2025-12-29 19:31:36 [main] INFO  com.example.carmanager.CarManagerApplication - Started CarManagerApplication in 2.217 seconds (JVM running for 2.606)
+2025-12-29 19:31:41 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-29 19:31:41 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-29 19:31:41 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-12-29 19:32:02 [http-nio-8080-exec-2] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=cs001
+2025-12-29 19:32:02 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-29 19:32:02 [http-nio-8080-exec-2] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [6ca40f5a-9b1f-48c8-9b33-bf5051896472] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 19:32:02 [http-nio-8080-exec-2] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:54188/*.*.56.108:26000] Connection is established. ID: 6ca40f5a-9b1f-48c8-9b33-bf5051896472
+2025-12-29 19:32:02 [http-nio-8080-exec-2] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 6ca40f5a-9b1f-48c8-9b33-bf5051896472
+2025-12-29 19:32:02 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-29 19:32:02 [http-nio-8080-exec-2] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=cs001，role=MANUFACTURER
+2025-12-29 19:32:02 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [a1545a72-4715-42b2-8550-6806e0071151] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 19:32:02 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:54189/*.*.56.108:26000] Connection is established. ID: a1545a72-4715-42b2-8550-6806e0071151
+2025-12-29 19:32:02 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: a1545a72-4715-42b2-8550-6806e0071151
+2025-12-29 19:32:03 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [955ba6f5-bd3a-4213-8a4e-e6d4217b2e44] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 19:32:03 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:54190/*.*.56.108:26000] Connection is established. ID: 955ba6f5-bd3a-4213-8a4e-e6d4217b2e44
+2025-12-29 19:32:03 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 955ba6f5-bd3a-4213-8a4e-e6d4217b2e44
+2025-12-29 19:32:04 [http-nio-8080-exec-5] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=cs001，role=MANUFACTURER
+2025-12-29 20:01:25 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [69d8d6de-12e5-4ace-911f-ea26a765a7d3] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:01:25 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:53029/*.*.56.108:26000] Connection is established. ID: 69d8d6de-12e5-4ace-911f-ea26a765a7d3
+2025-12-29 20:01:25 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 69d8d6de-12e5-4ace-911f-ea26a765a7d3
+2025-12-29 20:01:36 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [911cae35-46b5-46fa-a248-7cffedfc8872] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:01:36 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:51540/*.*.56.108:26000] Connection is established. ID: 911cae35-46b5-46fa-a248-7cffedfc8872
+2025-12-29 20:01:36 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 911cae35-46b5-46fa-a248-7cffedfc8872
+2025-12-29 20:01:50 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [2409b754-c26d-4c48-8318-9c6007474629] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:01:50 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:51562/*.*.56.108:26000] Connection is established. ID: 2409b754-c26d-4c48-8318-9c6007474629
+2025-12-29 20:01:50 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 2409b754-c26d-4c48-8318-9c6007474629
+2025-12-29 20:13:57 [main] INFO  com.example.carmanager.CarManagerApplication - Starting CarManagerApplication using Java 1.8.0_472 on LAPTOP-MKLO180K with PID 34312 (D:\car-manager\target\classes started by 33101 in D:\car-manager)
+2025-12-29 20:13:57 [main] INFO  com.example.carmanager.CarManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-29 20:13:58 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-29 20:13:58 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-29 20:13:58 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2025-12-29 20:13:58 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-29 20:13:58 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1404 ms
+2025-12-29 20:13:58 [main] INFO  o.s.b.a.web.servlet.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2025-12-29 20:13:58 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2025-12-29 20:13:58 [main] INFO  com.example.carmanager.CarManagerApplication - Started CarManagerApplication in 2.154 seconds (JVM running for 2.431)
+2025-12-29 20:14:02 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-29 20:14:02 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-29 20:14:02 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-12-29 20:14:03 [http-nio-8080-exec-2] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=ware1
+2025-12-29 20:14:03 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-29 20:14:03 [http-nio-8080-exec-2] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [2ef1c62d-5cb6-44e9-af4d-3b6c10453207] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:14:04 [http-nio-8080-exec-2] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:62021/*.*.56.108:26000] Connection is established. ID: 2ef1c62d-5cb6-44e9-af4d-3b6c10453207
+2025-12-29 20:14:04 [http-nio-8080-exec-2] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 2ef1c62d-5cb6-44e9-af4d-3b6c10453207
+2025-12-29 20:14:04 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-29 20:14:04 [http-nio-8080-exec-2] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=ware1，role=WAREHOUSE
+2025-12-29 20:14:04 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [7adee5cc-18e1-4d8a-845e-bb1577d8a064] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:14:04 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:62023/*.*.56.108:26000] Connection is established. ID: 7adee5cc-18e1-4d8a-845e-bb1577d8a064
+2025-12-29 20:14:04 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 7adee5cc-18e1-4d8a-845e-bb1577d8a064
+2025-12-29 20:14:04 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [c3482806-5896-478d-8855-bfe0ae08134f] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:14:04 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:62024/*.*.56.108:26000] Connection is established. ID: c3482806-5896-478d-8855-bfe0ae08134f
+2025-12-29 20:14:04 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: c3482806-5896-478d-8855-bfe0ae08134f
+2025-12-29 20:14:05 [http-nio-8080-exec-4] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=ware1，role=WAREHOUSE
+2025-12-29 20:14:06 [http-nio-8080-exec-6] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 20:14:06 [http-nio-8080-exec-8] INFO  c.e.carmanager.controller.WarehouseController - 查询库存列表（关联CAR/CS/CK表）
+2025-12-29 20:14:08 [http-nio-8080-exec-2] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 20:14:09 [http-nio-8080-exec-4] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 20:14:09 [http-nio-8080-exec-8] INFO  c.e.carmanager.controller.WarehouseController - 查询库存列表（关联CAR/CS/CK表）
+2025-12-29 20:14:10 [http-nio-8080-exec-7] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 20:14:10 [http-nio-8080-exec-9] INFO  c.e.carmanager.controller.WarehouseController - 查询库存列表（关联CAR/CS/CK表）
+2025-12-29 20:14:11 [http-nio-8080-exec-3] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 20:14:21 [http-nio-8080-exec-4] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=admin
+2025-12-29 20:14:21 [http-nio-8080-exec-4] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=admin，role=ADMIN
+2025-12-29 20:14:22 [http-nio-8080-exec-5] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=admin，role=ADMIN
+2025-12-29 20:14:23 [http-nio-8080-exec-10] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 20:14:27 [http-nio-8080-exec-8] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 20:57:01 [main] INFO  com.example.carmanager.CarManagerApplication - Starting CarManagerApplication using Java 1.8.0_472 on LAPTOP-MKLO180K with PID 4376 (D:\car-manager\target\classes started by 33101 in D:\car-manager)
+2025-12-29 20:57:01 [main] INFO  com.example.carmanager.CarManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-29 20:57:02 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-29 20:57:02 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-29 20:57:02 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2025-12-29 20:57:02 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-29 20:57:02 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1284 ms
+2025-12-29 20:57:02 [main] INFO  o.s.b.a.web.servlet.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2025-12-29 20:57:03 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2025-12-29 20:57:03 [main] INFO  com.example.carmanager.CarManagerApplication - Started CarManagerApplication in 2.074 seconds (JVM running for 2.358)
+2025-12-29 20:57:11 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-29 20:57:11 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-29 20:57:11 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-12-29 20:57:14 [http-nio-8080-exec-8] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=admin
+2025-12-29 20:57:14 [http-nio-8080-exec-8] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-29 20:57:14 [http-nio-8080-exec-8] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [c9f7e0f4-7158-4897-a742-c5983084878b] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:57:14 [http-nio-8080-exec-8] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:58019/*.*.56.108:26000] Connection is established. ID: c9f7e0f4-7158-4897-a742-c5983084878b
+2025-12-29 20:57:14 [http-nio-8080-exec-8] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: c9f7e0f4-7158-4897-a742-c5983084878b
+2025-12-29 20:57:14 [http-nio-8080-exec-8] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-29 20:57:14 [http-nio-8080-exec-8] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=admin，role=ADMIN
+2025-12-29 20:57:14 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [4dc5362e-0b92-440e-98f0-952347a943b7] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:57:14 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:58020/*.*.56.108:26000] Connection is established. ID: 4dc5362e-0b92-440e-98f0-952347a943b7
+2025-12-29 20:57:14 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 4dc5362e-0b92-440e-98f0-952347a943b7
+2025-12-29 20:57:14 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [976b0d73-92e4-41d5-b831-bcab62484c43] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:57:15 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:58021/*.*.56.108:26000] Connection is established. ID: 976b0d73-92e4-41d5-b831-bcab62484c43
+2025-12-29 20:57:15 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 976b0d73-92e4-41d5-b831-bcab62484c43
+2025-12-29 20:57:16 [http-nio-8080-exec-5] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=admin，role=ADMIN
+2025-12-29 20:57:17 [http-nio-8080-exec-9] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 20:57:25 [http-nio-8080-exec-10] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=ware1
+2025-12-29 20:57:25 [http-nio-8080-exec-10] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=ware1，role=WAREHOUSE
+2025-12-29 20:57:27 [http-nio-8080-exec-3] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=ware1，role=WAREHOUSE
+2025-12-29 20:57:27 [http-nio-8080-exec-4] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 20:57:27 [http-nio-8080-exec-7] INFO  c.e.carmanager.controller.WarehouseController - 查询库存列表（关联CAR/CS/CK表）
+2025-12-29 20:57:29 [http-nio-8080-exec-10] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 20:57:50 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=cs001
+2025-12-29 20:57:50 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=cs001，role=MANUFACTURER
+2025-12-29 20:57:53 [http-nio-8080-exec-8] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=cs001，role=MANUFACTURER
+2025-12-29 20:57:54 [http-nio-8080-exec-2] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 20:57:54 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [71a9f6a1-dda8-4c41-a265-4373c1b098e1] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:57:54 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:56099/*.*.56.108:26000] Connection is established. ID: 71a9f6a1-dda8-4c41-a265-4373c1b098e1
+2025-12-29 20:57:54 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 71a9f6a1-dda8-4c41-a265-4373c1b098e1
+2025-12-29 20:58:04 [http-nio-8080-exec-7] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 20:58:04 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [710985cf-e765-42f2-ba01-3e22283fdd11] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 20:58:05 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:59232/*.*.56.108:26000] Connection is established. ID: 710985cf-e765-42f2-ba01-3e22283fdd11
+2025-12-29 20:58:05 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 710985cf-e765-42f2-ba01-3e22283fdd11
+2025-12-29 20:58:51 [http-nio-8080-exec-9] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=cs001
+2025-12-29 20:58:51 [http-nio-8080-exec-9] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=cs001，role=MANUFACTURER
+2025-12-29 20:58:52 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=cs001，role=MANUFACTURER
+2025-12-29 20:58:52 [http-nio-8080-exec-5] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:05:19 [main] INFO  com.example.carmanager.CarManagerApplication - Starting CarManagerApplication using Java 1.8.0_472 on LAPTOP-MKLO180K with PID 5736 (D:\car-manager\target\classes started by 33101 in D:\car-manager)
+2025-12-29 21:05:19 [main] INFO  com.example.carmanager.CarManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-29 21:05:20 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-29 21:05:20 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-29 21:05:20 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2025-12-29 21:05:20 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-29 21:05:20 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1202 ms
+2025-12-29 21:05:20 [main] INFO  o.s.b.a.web.servlet.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2025-12-29 21:05:20 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2025-12-29 21:05:20 [main] INFO  com.example.carmanager.CarManagerApplication - Started CarManagerApplication in 1.943 seconds (JVM running for 2.223)
+2025-12-29 21:05:27 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-29 21:05:27 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-29 21:05:27 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-12-29 21:05:27 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=cs001
+2025-12-29 21:05:27 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-29 21:05:27 [http-nio-8080-exec-1] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [65d28bc0-b2f3-4e10-8c26-233893e9da5a] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:05:28 [http-nio-8080-exec-1] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:63463/*.*.56.108:26000] Connection is established. ID: 65d28bc0-b2f3-4e10-8c26-233893e9da5a
+2025-12-29 21:05:28 [http-nio-8080-exec-1] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 65d28bc0-b2f3-4e10-8c26-233893e9da5a
+2025-12-29 21:05:28 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-29 21:05:28 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=cs001，role=MANUFACTURER
+2025-12-29 21:05:28 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [f9183cb2-d5c0-4587-9403-aa33e4b1b73b] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:05:28 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:63464/*.*.56.108:26000] Connection is established. ID: f9183cb2-d5c0-4587-9403-aa33e4b1b73b
+2025-12-29 21:05:28 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: f9183cb2-d5c0-4587-9403-aa33e4b1b73b
+2025-12-29 21:05:28 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [16620b27-4baf-4613-82cf-d80b6b9590cd] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:05:28 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:52082/*.*.56.108:26000] Connection is established. ID: 16620b27-4baf-4613-82cf-d80b6b9590cd
+2025-12-29 21:05:28 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 16620b27-4baf-4613-82cf-d80b6b9590cd
+2025-12-29 21:05:29 [http-nio-8080-exec-3] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=cs001，role=MANUFACTURER
+2025-12-29 21:05:30 [http-nio-8080-exec-4] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:05:30 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [5826234b-f521-42f3-82e1-639f95859e5e] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:05:30 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:58511/*.*.56.108:26000] Connection is established. ID: 5826234b-f521-42f3-82e1-639f95859e5e
+2025-12-29 21:05:30 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 5826234b-f521-42f3-82e1-639f95859e5e
+2025-12-29 21:05:32 [http-nio-8080-exec-1] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:05:34 [http-nio-8080-exec-6] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商订单列表：厂商编号=CS001
+2025-12-29 21:05:38 [http-nio-8080-exec-10] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:05:39 [http-nio-8080-exec-5] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:05:39 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [a9d15d51-c9a2-4eeb-bb0a-6bd29ad14af2] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:05:39 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:55701/*.*.56.108:26000] Connection is established. ID: a9d15d51-c9a2-4eeb-bb0a-6bd29ad14af2
+2025-12-29 21:05:39 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: a9d15d51-c9a2-4eeb-bb0a-6bd29ad14af2
+2025-12-29 21:05:39 [http-nio-8080-exec-4] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:05:41 [http-nio-8080-exec-3] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:05:42 [http-nio-8080-exec-2] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:05:47 [http-nio-8080-exec-5] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:05:48 [http-nio-8080-exec-2] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:21:10 [main] INFO  com.example.carmanager.CarManagerApplication - Starting CarManagerApplication using Java 1.8.0_472 on LAPTOP-MKLO180K with PID 41232 (D:\car-manager\target\classes started by 33101 in D:\car-manager)
+2025-12-29 21:21:10 [main] INFO  com.example.carmanager.CarManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-29 21:21:11 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-29 21:21:11 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-29 21:21:11 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2025-12-29 21:21:11 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-29 21:21:11 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1300 ms
+2025-12-29 21:21:12 [main] INFO  o.s.b.a.web.servlet.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2025-12-29 21:21:12 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2025-12-29 21:21:12 [main] INFO  com.example.carmanager.CarManagerApplication - Started CarManagerApplication in 2.069 seconds (JVM running for 2.351)
+2025-12-29 21:21:58 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-29 21:21:58 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-29 21:21:58 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-12-29 21:21:58 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=cs001
+2025-12-29 21:21:58 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-29 21:21:58 [http-nio-8080-exec-1] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [d03a0e27-822d-47af-a09b-6ce72e3bfcf7] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:21:58 [http-nio-8080-exec-1] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:61779/*.*.56.108:26000] Connection is established. ID: d03a0e27-822d-47af-a09b-6ce72e3bfcf7
+2025-12-29 21:21:58 [http-nio-8080-exec-1] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: d03a0e27-822d-47af-a09b-6ce72e3bfcf7
+2025-12-29 21:21:58 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-29 21:21:58 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=cs001，role=MANUFACTURER
+2025-12-29 21:21:58 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [36a50d56-3306-4768-bdeb-b184068ec721] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:21:59 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:61780/*.*.56.108:26000] Connection is established. ID: 36a50d56-3306-4768-bdeb-b184068ec721
+2025-12-29 21:21:59 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 36a50d56-3306-4768-bdeb-b184068ec721
+2025-12-29 21:21:59 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [185c8d7e-8e5e-4bba-87be-6ccedb392056] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:21:59 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:61781/*.*.56.108:26000] Connection is established. ID: 185c8d7e-8e5e-4bba-87be-6ccedb392056
+2025-12-29 21:21:59 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 185c8d7e-8e5e-4bba-87be-6ccedb392056
+2025-12-29 21:22:00 [http-nio-8080-exec-3] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=cs001，role=MANUFACTURER
+2025-12-29 21:22:00 [http-nio-8080-exec-7] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:22:00 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [8f176ba7-ea40-4e73-9a83-8f2931331ce0] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:22:00 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:62129/*.*.56.108:26000] Connection is established. ID: 8f176ba7-ea40-4e73-9a83-8f2931331ce0
+2025-12-29 21:22:00 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 8f176ba7-ea40-4e73-9a83-8f2931331ce0
+2025-12-29 21:22:07 [http-nio-8080-exec-1] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:22:08 [http-nio-8080-exec-9] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商订单列表：厂商编号=CS001
+2025-12-29 21:22:10 [http-nio-8080-exec-7] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:22:10 [http-nio-8080-exec-4] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:22:10 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [22eed80e-8121-470a-875d-e1c89a192b4d] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:22:10 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:62154/*.*.56.108:26000] Connection is established. ID: 22eed80e-8121-470a-875d-e1c89a192b4d
+2025-12-29 21:22:10 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 22eed80e-8121-470a-875d-e1c89a192b4d
+2025-12-29 21:22:14 [http-nio-8080-exec-10] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=ware1
+2025-12-29 21:22:14 [http-nio-8080-exec-10] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=ware1，role=WAREHOUSE
+2025-12-29 21:22:16 [http-nio-8080-exec-8] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=ware1，role=WAREHOUSE
+2025-12-29 21:22:16 [http-nio-8080-exec-2] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 21:22:16 [http-nio-8080-exec-6] INFO  c.e.carmanager.controller.WarehouseController - 查询库存列表（关联CAR/CS/CK表）
+2025-12-29 21:22:19 [http-nio-8080-exec-10] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 21:22:22 [http-nio-8080-exec-7] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=admin
+2025-12-29 21:22:22 [http-nio-8080-exec-7] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=admin，role=ADMIN
+2025-12-29 21:22:23 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=admin，role=ADMIN
+2025-12-29 21:22:24 [http-nio-8080-exec-6] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 21:22:54 [http-nio-8080-exec-6] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=cs001
+2025-12-29 21:22:54 [http-nio-8080-exec-6] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=cs001，role=MANUFACTURER
+2025-12-29 21:22:56 [http-nio-8080-exec-4] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=cs001，role=MANUFACTURER
+2025-12-29 21:22:56 [http-nio-8080-exec-7] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:23:17 [http-nio-8080-exec-6] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:23:32 [http-nio-8080-exec-2] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商订单列表：厂商编号=CS001
+2025-12-29 21:45:23 [http-nio-8080-exec-3] ERROR org.postgresql.core.v3.QueryExecutorImpl - IO Exception.recieved packetType:69last PacketType:-1connection info:*.*.56.1:61779/*.*.56.108:26000buffer :
+buffer is empty
+2025-12-29 21:45:23 [http-nio-8080-exec-3] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@36577050 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2025-12-29 21:45:23 [http-nio-8080-exec-3] ERROR org.postgresql.core.v3.QueryExecutorImpl - IO Exception.recieved packetType:69last PacketType:-1connection info:*.*.56.1:61780/*.*.56.108:26000buffer :
+buffer is empty
+2025-12-29 21:45:23 [http-nio-8080-exec-3] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@7ff86aab (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2025-12-29 21:45:23 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [2d758a20-7b41-4b07-826a-674425ae11ce] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:45:23 [http-nio-8080-exec-3] ERROR org.postgresql.core.v3.QueryExecutorImpl - IO Exception.recieved packetType:69last PacketType:-1connection info:*.*.56.1:61781/*.*.56.108:26000buffer :
+buffer is empty
+2025-12-29 21:45:23 [http-nio-8080-exec-3] WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@6a653ed8 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2025-12-29 21:45:23 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:56567/*.*.56.108:26000] Connection is established. ID: 2d758a20-7b41-4b07-826a-674425ae11ce
+2025-12-29 21:45:23 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 2d758a20-7b41-4b07-826a-674425ae11ce
+2025-12-29 21:45:23 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [f6fb8dcb-9d2c-4126-8395-db6cfa4f0804] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:45:23 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:56568/*.*.56.108:26000] Connection is established. ID: f6fb8dcb-9d2c-4126-8395-db6cfa4f0804
+2025-12-29 21:45:23 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: f6fb8dcb-9d2c-4126-8395-db6cfa4f0804
+2025-12-29 21:45:24 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [8c9a4ed1-f89d-49f2-bd3a-20c719f6d61a] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:45:24 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:56569/*.*.56.108:26000] Connection is established. ID: 8c9a4ed1-f89d-49f2-bd3a-20c719f6d61a
+2025-12-29 21:45:24 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 8c9a4ed1-f89d-49f2-bd3a-20c719f6d61a
+2025-12-29 21:45:25 [http-nio-8080-exec-1] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:45:27 [http-nio-8080-exec-9] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:45:27 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [406d850b-9d64-45a8-88d3-80d6cb14b40b] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:45:27 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:58055/*.*.56.108:26000] Connection is established. ID: 406d850b-9d64-45a8-88d3-80d6cb14b40b
+2025-12-29 21:45:27 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 406d850b-9d64-45a8-88d3-80d6cb14b40b
+2025-12-29 21:46:52 [main] INFO  com.example.carmanager.CarManagerApplication - Starting CarManagerApplication using Java 1.8.0_472 on LAPTOP-MKLO180K with PID 40652 (D:\car-manager\target\classes started by 33101 in D:\car-manager)
+2025-12-29 21:46:52 [main] INFO  com.example.carmanager.CarManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-29 21:46:54 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-12-29 21:46:54 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-29 21:46:54 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2025-12-29 21:46:54 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-29 21:46:54 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1495 ms
+2025-12-29 21:46:54 [main] INFO  o.s.b.a.web.servlet.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2025-12-29 21:46:54 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2025-12-29 21:46:54 [main] INFO  com.example.carmanager.CarManagerApplication - Started CarManagerApplication in 2.239 seconds (JVM running for 2.521)
+2025-12-29 21:46:59 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-29 21:46:59 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-29 21:46:59 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-12-29 21:46:59 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=ware1
+2025-12-29 21:46:59 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-12-29 21:46:59 [http-nio-8080-exec-1] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [6962f608-bb28-48f0-add6-6b0f88291d02] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:46:59 [http-nio-8080-exec-1] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:58970/*.*.56.108:26000] Connection is established. ID: 6962f608-bb28-48f0-add6-6b0f88291d02
+2025-12-29 21:46:59 [http-nio-8080-exec-1] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 6962f608-bb28-48f0-add6-6b0f88291d02
+2025-12-29 21:46:59 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-12-29 21:47:00 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=ware1，role=WAREHOUSE
+2025-12-29 21:47:00 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [26365d50-9ca7-4bf7-9800-084b1c4bd453] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:47:00 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:58973/*.*.56.108:26000] Connection is established. ID: 26365d50-9ca7-4bf7-9800-084b1c4bd453
+2025-12-29 21:47:00 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 26365d50-9ca7-4bf7-9800-084b1c4bd453
+2025-12-29 21:47:00 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [6c949e05-71fd-4a6a-9c1c-381c608bac51] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:47:00 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:57750/*.*.56.108:26000] Connection is established. ID: 6c949e05-71fd-4a6a-9c1c-381c608bac51
+2025-12-29 21:47:00 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 6c949e05-71fd-4a6a-9c1c-381c608bac51
+2025-12-29 21:47:01 [http-nio-8080-exec-2] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=ware1，role=WAREHOUSE
+2025-12-29 21:47:01 [http-nio-8080-exec-5] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 21:47:01 [http-nio-8080-exec-7] INFO  c.e.carmanager.controller.WarehouseController - 查询库存列表（关联CAR/CS/CK表）
+2025-12-29 21:47:05 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 21:47:05 [http-nio-8080-exec-5] INFO  c.e.carmanager.controller.WarehouseController - 查询库存列表（关联CAR/CS/CK表）
+2025-12-29 21:47:05 [http-nio-8080-exec-4] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 21:47:06 [http-nio-8080-exec-9] INFO  com.example.carmanager.controller.CarController - 查询所有车辆列表
+2025-12-29 21:47:35 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - 用户登录：userId=cs001
+2025-12-29 21:47:35 [http-nio-8080-exec-1] INFO  com.example.carmanager.controller.UserController - Session存入用户成功：user=cs001，role=MANUFACTURER
+2025-12-29 21:47:37 [http-nio-8080-exec-2] INFO  com.example.carmanager.controller.UserController - Session取出用户：loginUser=cs001，role=MANUFACTURER
+2025-12-29 21:47:37 [http-nio-8080-exec-4] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:47:37 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [0923b9c3-74c9-4ca6-9a65-58d74edfb573] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:47:37 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:52654/*.*.56.108:26000] Connection is established. ID: 0923b9c3-74c9-4ca6-9a65-58d74edfb573
+2025-12-29 21:47:37 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 0923b9c3-74c9-4ca6-9a65-58d74edfb573
+2025-12-29 21:47:40 [http-nio-8080-exec-10] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:47:40 [http-nio-8080-exec-6] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商订单列表：厂商编号=CS001
+2025-12-29 21:47:41 [http-nio-8080-exec-7] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:47:41 [http-nio-8080-exec-1] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:47:43 [http-nio-8080-exec-5] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:47:43 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [4ef5d314-fe79-4e48-bb50-bcedcc2d562a] Try to connect. IP: 192.168.56.108:26000
+2025-12-29 21:47:43 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - [*.*.56.1:52679/*.*.56.108:26000] Connection is established. ID: 4ef5d314-fe79-4e48-bb50-bcedcc2d562a
+2025-12-29 21:47:43 [HikariPool-1 connection adder] INFO  org.postgresql.core.v3.ConnectionFactoryImpl - Connect complete. ID: 4ef5d314-fe79-4e48-bb50-bcedcc2d562a
+2025-12-29 21:47:43 [http-nio-8080-exec-2] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:47:45 [http-nio-8080-exec-5] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:47:46 [http-nio-8080-exec-2] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001
+2025-12-29 21:47:47 [http-nio-8080-exec-6] INFO  c.e.carmanager.controller.ManufacturerController - 查询厂商销售统计：厂商编号=CS001

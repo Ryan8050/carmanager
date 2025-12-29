@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统管理中心</title>
+    <!-- 引入Bootstrap CSS以获得更好的样式 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background-color: #f4f7f6;
+        }
+        .navbar {
+            margin-bottom: 30px;
+        }
+        .container {
+            max-width: 960px;
+        }
+        .jumbotron {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .jumbotron h1 {
+            color: #333;
+            font-weight: 300;
+        }
+        .jumbotron p {
+            color: #6c757d;
+            font-size: 16px;
+        }
+        .list-group-item {
+            border: 1px solid #e9ecef;
+            margin-bottom: -1px; /* 移除列表项之间的边框间隙 */
+            padding: 15px 20px;
+            font-size: 16px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .list-group-item:first-child {
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        .list-group-item:last-child {
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            margin-bottom: 0;
+        }
+        .list-group-item:hover {
+            background-color: #f8f9fa;
+            border-left: 4px solid #337ab7;
+            padding-left: 16px; /* 左侧边框出现时，内容向右微调 */
+        }
+        .list-group-item a {
+            color: #333;
+            text-decoration: none;
+            display: block;
+        }
+        .list-group-item a:hover {
+            color: #337ab7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-inverse">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="sys_manager.html">汽车库存管理系统</a>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#" onclick="logout()">退出登录</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 欢迎信息 -->
+        <div class="jumbotron text-center">
+            <h1>系统管理中心</h1>
+            <p>欢迎您，系统管理员！请选择您要进行的操作。</p>
+        </div>
+
+        <!-- 功能菜单 -->
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="list-group">
+                    <a href="sys_user_manage.html" class="list-group-item">
+                        <span class="glyphicon glyphicon-user"></span> 用户管理
+                    </a>
+                    <a href="sys_cs_manage.html" class="list-group-item">
+                        <span class="glyphicon glyphicon-building"></span> 厂商管理
+                    </a>
+                    <a href="sys_car_manage.html" class="list-group-item">
+                        <span class="glyphicon glyphicon-car"></span> 车辆管理
+                    </a>
+                    <a href="sys_warehouse_manage.html" class="list-group-item">
+                        <span class="glyphicon glyphicon-home"></span> 仓库管理
+                    </a>
+                    <a href="sys_customer_manage.html" class="list-group-item">
+                        <span class="glyphicon glyphicon-list-alt"></span> 客户管理
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入jQuery和Bootstrap JS -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <script>
+        $(function() {
+            // 页面加载时，检查用户是否已登录且角色正确
+            $.get("/api/user/session", function(user) {
+                if (user && user.role === "SYS_MANAGER") {
+                    // 登录成功，且角色正确，页面正常显示
+                    console.log("系统管理员 " + user.userId + " 已登录。");
+                } else {
+                    // 未登录或角色不正确，重定向到登录页
+                    window.location.href = "index.html";
+                }
+            }).fail(function() {
+                // 请求失败（如会话过期），也重定向到登录页
+                window.location.href = "index.html";
+            });
+        });
+
+        // 退出登录函数
+        function logout() {
+            if (confirm("确定要退出登录吗？")) {
+                $.post("/api/user/logout", function() {
+                    // 退出成功后，重定向到登录页
+                    window.location.href = "index.html";
+                }).fail(function() {
+                    alert("退出登录失败，请稍后再试。");
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>

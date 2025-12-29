@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>仓库管理视图</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .operation-panel {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <h2>仓库管理中心</h2>
+        <hr>
+        <!-- 库存列表 -->
+        <div class="col-md-8">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">库存列表
+                        <button class="btn btn-xs btn-default pull-right" onclick="refreshInventory()">
+                            <span class="glyphicon glyphicon-refresh"></span> 刷新
+                        </button>
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="table-responsive">
+                        <!-- 修复<th>标签语法错误：<<<th>→<<th> -->
+                        <table class="table table-striped table-hover" id="inventoryTable">
+                            <thead>
+                                <tr>
+                                    <th>车辆编号</th>
+                                    <th>车辆名称</th>
+                                    <th>厂商编号</th>
+                                    <th>厂商名称</th>
+                                    <th>仓库编号</th>
+                                    <th>库存数量</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 入库/出库操作 -->
+        <div class="col-md-4">
+            <!-- 入库表单 -->
+            <div class="operation-panel">
+                <h4><span class="glyphicon glyphicon-plus"></span> 入库操作</h4>
+                <hr>
+                <form id="stockInForm">
+                    <div class="form-group">
+                        <label for="carNoIn">选择车辆</label>
+                        <select class="form-control" id="carNoIn" name="carNo" required>
+                            <option value="">-- 请选择 --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ckNoIn">选择仓库</label>
+                        <select class="form-control" id="ckNoIn" name="ckNo" required>
+                            <option value="">-- 请选择 --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantityIn">入库数量</label>
+                        <input type="number" class="form-control" id="quantityIn" name="quantity" min="1" value="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">确认入库</button>
+                </form>
+            </div>
+            <!-- 出库表单 -->
+            <div class="operation-panel">
+                <h4><span class="glyphicon glyphicon-minus"></span> 出库操作</h4>
+                <hr>
+                <form id="stockOutForm">
+                    <div class="form-group">
+                        <label for="carNoOut">选择车辆</label>
+                        <select class="form-control" id="carNoOut" name="carNo" required>
+                            <option value="">-- 请选择 --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ckNoOut">选择仓库</label>
+                        <select class="form-control" id="ckNoOut" name="ckNo" required>
+                            <option value="">-- 请选择 --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantityOut">出库数量</label>
+                        <input type="number" class="form-control" id="quantityOut" name="quantity" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>当前库存: <span id="currentStock">--</span></label>
+                        <button type="button" class="btn btn-info btn-xs" onclick="checkStock()">查询库存</button>
+                    </div>
+                    <button type="submit" class="btn btn-warning btn-block">确认出库</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $(function() {
+            loadCars();
+            loadWarehouses();
+            refreshInventory();
+            $('#stockInForm').on('submit', function(e) { e.preventDefault(); stockIn(); });
+            $('#stockOutForm').on('submit', function(e) { e.preventDefault(); stockOut(); });
+        });
+        // 加载车辆（匹配CAR表，路径无需修改）
+        function loadCars() {
+            $.get("/api/car/list", function(cars) {
+                let options = '<option value="">-- 请选择 --</option>';
+                cars.forEach(car => {
+                    options += `<option value="${car.carNo}">${car.carNo} - ${car.carName}</option>`;
+                });
+                $('#carNoIn, #carNoOut').html(options);
+            }).fail(function() {
+                alert('车辆数据加载失败，请刷新页面重试');
+            });
+        }
+        // 加载仓库（修复路径：/api/warehouse/listLocations→/api/warehouse/list，匹配后端现有接口）
+        function loadWarehouses() {
+            $.get("/api/warehouse/list", function(warehouses) {
+                let options = '<option value="">-- 请选择 --</option>';
+                warehouses.forEach(warehouse => {
+                    options += `<option value="${warehouse.ckNo}">仓库${warehouse.ckNo}</option>`;
+                });
+                $('#ckNoIn, #ckNoOut').html(options);
+            }).fail(function() {
+                alert('仓库数据加载失败，请刷新页面重试');
+            });
+        }
+        // 刷新库存（请求后端新增的库存关联查询接口）
+        function refreshInventory() {
+            $('#inventoryTable tbody').html('<tr><td colspan="6" class="text-center">加载中...</td></tr>');
+            $.get("/api/warehouse/listInventory", function(inventoryList) {
+                let rows = '';
+                if (inventoryList.length > 0) {
+                    inventoryList.forEach(item => {
+                        rows += `
+                            <tr>
+                                <td>${item.carNo || '-'}</td>
+                                <td>${item.carName || '-'}</td>
+                                <td>${item.csNo || '-'}</td>
+                                <td>${item.csName || '-'}</td>
+                                <td>${item.ckNo || '-'}</td>
+                                <td>${item.remainAmount || 0}</td>
+                            </tr>
+                        `;
+                    });
+                } else {
+                    rows = '<tr><td colspan="6" class="text-center">暂无库存数据</td></tr>';
+                }
+                $('#inventoryTable tbody').html(rows);
+            }).fail(function() {
+                $('#inventoryTable tbody').html('<tr><td colspan="6" class="text-center text-danger">库存数据加载失败</td></tr>');
+            });
+        }
+        // 入库操作（请求后端新增的入库接口）
+        function stockIn() {
+            let ckNo = $('#ckNoIn').val();
+            let quantity = $('#quantityIn').val();
+            if (!ckNo || !quantity) { alert('请填写仓库和数量！'); return; }
+            
+            $.post("/api/warehouse/stockIn", { ckNo, quantity }, function(res) {
+                alert(res);
+                refreshInventory();
+                $('#stockInForm')[0].reset();
+            }).fail(function(xhr) {
+                alert('入库失败: ' + (xhr.responseText || '服务器错误'));
+            });
+        }
+        // 出库操作（请求后端新增的出库接口）
+        function stockOut() {
+            let ckNo = $('#ckNoOut').val();
+            let quantity = $('#quantityOut').val();
+            if (!ckNo || !quantity) { alert('请填写仓库和数量！'); return; }
+            
+            $.post("/api/warehouse/stockOut", { ckNo, quantity }, function(res) {
+                alert(res);
+                refreshInventory();
+                $('#stockOutForm')[0].reset();
+                $('#currentStock').text('--');
+            }).fail(function(xhr) {
+                alert('出库失败: ' + (xhr.responseText || '服务器错误'));
+            });
+        }
+        // 查询库存（请求后端新增的库存检查接口）
+        function checkStock() {
+            let carNo = $('#carNoOut').val();
+            let ckNo = $('#ckNoOut').val();
+            if (!carNo || !ckNo) { alert('请选择车辆和仓库！'); return; }
+            
+            $('#currentStock').text('查询中...');
+            $.get("/api/warehouse/checkStock", { carNo, ckNo }, function(res) {
+                $('#currentStock').text(res.remainAmount || 0);
+            }).fail(function() {
+                $('#currentStock').text('查询失败');
+            });
+        }
+    </script>
+</body>
+</html>

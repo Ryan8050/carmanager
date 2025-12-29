@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>销售统计</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .stat-card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            margin-bottom: 20px;
+        }
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <h2>销售统计</h2>
+        <hr>
+
+        <!-- 统计卡片 -->
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-label">总销售数量</div>
+                    <div class="stat-number" id="totalSales">0</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-label">总销售收入</div>
+                    <div class="stat-number" id="totalRevenue">¥0.00</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-label">总销售成本</div>
+                    <div class="stat-number" id="totalCost">¥0.00</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-label">总利润</div>
+                    <div class="stat-number" id="totalProfit">¥0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 销售明细表格 -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel panel-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">销售明细
+                            <button class="btn btn-xs btn-default pull-right" onclick="refreshSales()">
+                                <span class="glyphicon glyphicon-refresh"></span> 刷新
+                            </button>
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover" id="salesTable">
+                                <thead>
+                                    <tr>
+                                        <th>车辆编号</th>
+                                        <th>车辆名称</th>
+                                        <th>销售数量</th>
+                                        <th>销售收入</th>
+                                        <th>销售成本</th>
+                                        <th>利润</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $(function() {
+            refreshSales();
+        });
+
+        function refreshSales() {
+            // 加载销售数据
+            $.get("/api/manufacturer/sales", function(sales) {
+                let rows = '';
+                let totalSales = 0;
+                let totalRevenue = 0;
+                let totalCost = 0;
+                let totalProfit = 0;
+
+                if (sales && sales.length > 0) {
+                    sales.forEach(item => {
+                        let profit = (item.hMoney || 0) - (item.carMoney || 0);
+                        totalSales += item.saleAmount || 0;
+                        totalRevenue += item.hMoney || 0;
+                        totalCost += item.carMoney || 0;
+                        totalProfit += profit;
+
+                        // 获取车辆名称
+                        let carName = item.carName || '-';
+                        if (!carName || carName === '-') {
+                            $.get("/api/car/" + item.carNo, function(car) {
+                                if (car && car.carName) {
+                                    $(`#carName_${item.carNo}`).text(car.carName);
+                                }
+                            });
+                        }
+
+                        rows += `
+                            <tr>
+                                <td>${item.carNo || '-'}</td>
+                                <td id="carName_${item.carNo}">${carName}</td>
+                                <td>${item.saleAmount || 0}</td>
+                                <td>¥${(item.hMoney || 0).toFixed(2)}</td>
+                                <td>¥${(item.carMoney || 0).toFixed(2)}</td>
+                                <td>¥${profit.toFixed(2)}</td>
+                            </tr>
+                        `;
+                    });
+                } else {
+                    rows = '<tr><td colspan="6" class="text-center">暂无销售数据</td></tr>';
+                }
+
+                $('#salesTable tbody').html(rows);
+                
+                // 更新统计卡片
+                $('#totalSales').text(totalSales);
+                $('#totalRevenue').text('¥' + totalRevenue.toFixed(2));
+                $('#totalCost').text('¥' + totalCost.toFixed(2));
+                $('#totalProfit').text('¥' + totalProfit.toFixed(2));
+            }).fail(function() {
+                $('#salesTable tbody').html('<tr><td colspan="6" class="text-center text-danger">销售数据加载失败</td></tr>');
+            });
+        }
+    </script>
+</body>
+</html>
+

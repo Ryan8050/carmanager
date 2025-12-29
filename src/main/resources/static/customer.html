@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 核心：强制UTF-8编码，解决乱码 -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客户管理</title>
+    <!-- 引入Bootstrap和jQuery CDN（避免本地文件缺失） -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <!-- 页面样式优化 -->
+    <style>
+        .container { margin-top: 20px; }
+        .search-bar { margin-bottom: 15px; }
+        .modal-body { padding: 20px; }
+        .table th { text-align: center; }
+        .table td { vertical-align: middle; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 搜索栏 + 新增按钮 -->
+        <div class="search-bar row">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text" id="searchKeyword" class="form-control" placeholder="输入客户编号/姓名/电话搜索">
+                    <span class="input-group-btn">
+                        <button class="btn btn-primary" onclick="searchCustomer()">搜索</button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <button class="btn btn-success" data-toggle="modal" data-target="#addModal">新增客户</button>
+            </div>
+        </div>
+
+        <!-- 客户列表表格 -->
+        <table class="table table-bordered table-hover">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>客户编号</th>
+                    <th>姓名</th>
+                    <th>性别</th>
+                    <th>年龄</th>
+                    <th>电话</th>
+                    <th>地址</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="customerTable">
+                <!-- JS动态渲染数据 -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 新增客户模态框 -->
+    <div class="modal fade" id="addModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">新增客户</h4>
+                </div>
+                <form id="addForm" novalidate>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="addKNo">客户编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addKNo" name="kNo" required placeholder="请输入客户编号">
+                        </div>
+                        <div class="form-group">
+                            <label for="addKName">姓名 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addKName" name="kName" required placeholder="请输入姓名">
+                        </div>
+                        <div class="form-group">
+                            <label for="addKSex">性别</label>
+                            <input type="text" class="form-control" id="addKSex" name="kSex" placeholder="请输入性别（男/女）">
+                        </div>
+                        <div class="form-group">
+                            <label for="addKAge">年龄</label>
+                            <input type="number" class="form-control" id="addKAge" name="kAge" min="0" max="150" placeholder="请输入年龄">
+                        </div>
+                        <div class="form-group">
+                            <label for="addKTel">电话 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addKTel" name="kTel" required placeholder="请输入联系电话">
+                        </div>
+                        <div class="form-group">
+                            <label for="addKAdd">地址</label>
+                            <input type="text" class="form-control" id="addKAdd" name="kAdd" placeholder="请输入地址">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-success" onclick="addCustomer()">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑客户模态框 -->
+    <div class="modal fade" id="updateModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">编辑客户</h4>
+                </div>
+                <form id="updateForm" novalidate>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="updateKNo">客户编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateKNo" name="kNo" required readonly placeholder="客户编号不可修改">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateKName">姓名 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateKName" name="kName" required placeholder="请输入姓名">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateKSex">性别</label>
+                            <input type="text" class="form-control" id="updateKSex" name="kSex" placeholder="请输入性别（男/女）">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateKAge">年龄</label>
+                            <input type="number" class="form-control" id="updateKAge" name="kAge" min="0" max="150" placeholder="请输入年龄">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateKTel">电话 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateKTel" name="kTel" required placeholder="请输入联系电话">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateKAdd">地址</label>
+                            <input type="text" class="form-control" id="updateKAdd" name="kAdd" placeholder="请输入地址">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="updateCustomer()">保存修改</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载完成后初始化
+        $(function () {
+            // 加载客户列表
+            loadAllCustomers();
+            // 启用表单原生校验
+            $('form').on('submit', function (e) {
+                e.preventDefault();
+            });
+        });
+
+        // 1. 查询所有客户（核心：修复拼写+空格+调试）
+        function loadAllCustomers() {
+            console.log("发起查询客户请求");
+            $.get("/api/customer/list", function (data) {
+                console.log("后端返回客户数据：", data);
+                let html = "";
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        let kNo = item.kNo ? item.kNo.trim() : "";
+                        html += `<tr>
+                            <td>${kNo}</td>
+                            <td>${item.kName || ""}</td>
+                            <td>${item.kSex || ""}</td>
+                            <td>${item.kAge || ""}</td>
+                            <td>${item.kTel || ""}</td>
+                            <td>${item.kAdd || ""}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="toUpdate('${kNo}')">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCustomer('${kNo}')">删除</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else {
+                    html = `<tr><td colspan="7" class="text-center">暂无客户数据</td></tr>`;
+                }
+                $("#customerTable").html(html);
+            }).fail(function (xhr) {
+                alert("查询客户列表失败：" + (xhr.responseText || xhr.statusText));
+                console.error("查询失败详情：", xhr);
+            });
+        }
+
+        // 2. 新增客户（核心：手动取值+UTF-8编码+参数校验）
+        function addCustomer() {
+            // 1. 表单原生校验
+            let addForm = document.getElementById("addForm");
+            if (!addForm.checkValidity()) {
+                addForm.reportValidity();
+                return;
+            }
+
+            // 2. 手动获取表单值（避免序列化错误）
+            let customer = {
+                kNo: $("#addForm input[name='kNo']").val().trim(),
+                kName: $("#addForm input[name='kName']").val().trim(),
+                kSex: $("#addForm input[name='kSex']").val().trim(),
+                kAge: $("#addForm input[name='kAge']").val().trim() ? parseInt($("#addForm input[name='kAge']").val().trim()) : null,
+                kTel: $("#addForm input[name='kTel']").val().trim(),
+                kAdd: $("#addForm input[name='kAdd']").val().trim()
+            };
+
+            // 3. 调试打印参数
+            console.log("新增客户参数：", customer);
+
+            // 4. 非空核心校验
+            if (!customer.kNo) {
+                alert("客户编号不能为空！");
+                return;
+            }
+            if (!customer.kName) {
+                alert("姓名不能为空！");
+                return;
+            }
+            if (!customer.kTel) {
+                alert("电话不能为空！");
+                return;
+            }
+
+            // 5. 发送AJAX请求（强制UTF-8编码）
+            $.ajax({
+                url: "/api/customer/add",
+                type: "POST",
+                contentType: "application/json;charset=UTF-8", // 关键：指定UTF-8
+                data: JSON.stringify(customer),
+                dataType: "text",
+                success: function (res) {
+                    alert(res);
+                    $("#addModal").modal("hide");
+                    loadAllCustomers(); // 刷新列表
+                    addForm.reset(); // 清空表单
+                },
+                error: function (xhr, status, err) {
+                    alert("新增失败：" + (err || xhr.responseText || xhr.statusText));
+                    console.error("新增失败详情：", xhr);
+                }
+            });
+        }
+
+        // 3. 搜索客户
+        function searchCustomer() {
+            let keyword = $("#searchKeyword").val().trim();
+            if (!keyword) {
+                loadAllCustomers(); // 无关键词时加载全部
+                return;
+            }
+            $.get("/api/customer/search", { keyword: keyword }, function (data) {
+                console.log("搜索结果：", data);
+                let html = "";
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        let kNo = item.kNo ? item.kNo.trim() : "";
+                        html += `<tr>
+                            <td>${kNo}</td>
+                            <td>${item.kName || ""}</td>
+                            <td>${item.kSex || ""}</td>
+                            <td>${item.kAge || ""}</td>
+                            <td>${item.kTel || ""}</td>
+                            <td>${item.kAdd || ""}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="toUpdate('${kNo}')">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCustomer('${kNo}')">删除</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else {
+                    html = `<tr><td colspan="7" class="text-center">未找到匹配的客户</td></tr>`;
+                }
+                $("#customerTable").html(html);
+            }).fail(function (xhr) {
+                alert("搜索失败：" + (xhr.responseText || xhr.statusText));
+                console.error("搜索失败详情：", xhr);
+            });
+        }
+
+        // 4. 编辑客户-回显数据
+        function toUpdate(kNo) {
+            kNo = kNo.trim();
+            console.log("编辑客户编号：", kNo);
+            if (!kNo) {
+                alert("客户编号不能为空！");
+                return;
+            }
+            $.get(`/api/customer/${kNo}`, function (data) {
+                console.log("回显客户数据：", data);
+                // 填充表单
+                $("#updateForm input[name='kNo']").val(data.kNo || "");
+                $("#updateForm input[name='kName']").val(data.kName || "");
+                $("#updateForm input[name='kSex']").val(data.kSex || "");
+                $("#updateForm input[name='kAge']").val(data.kAge || "");
+                $("#updateForm input[name='kTel']").val(data.kTel || "");
+                $("#updateForm input[name='kAdd']").val(data.kAdd || "");
+                // 显示模态框
+                $("#updateModal").modal("show");
+            }).fail(function (xhr) {
+                alert("获取客户信息失败：" + (xhr.responseText || xhr.statusText));
+                console.error("回显失败详情：", xhr);
+            });
+        }
+
+        // 5. 编辑客户-保存修改
+        function updateCustomer() {
+            // 1. 表单原生校验
+            let updateForm = document.getElementById("updateForm");
+            if (!updateForm.checkValidity()) {
+                updateForm.reportValidity();
+                return;
+            }
+
+            // 2. 手动获取表单值
+            let customer = {
+                kNo: $("#updateForm input[name='kNo']").val().trim(),
+                kName: $("#updateForm input[name='kName']").val().trim(),
+                kSex: $("#updateForm input[name='kSex']").val().trim(),
+                kAge: $("#updateForm input[name='kAge']").val().trim() ? parseInt($("#updateForm input[name='kAge']").val().trim()) : null,
+                kTel: $("#updateForm input[name='kTel']").val().trim(),
+                kAdd: $("#updateForm input[name='kAdd']").val().trim()
+            };
+
+            // 3. 调试打印参数
+            console.log("更新客户参数：", customer);
+
+            // 4. 非空校验
+            if (!customer.kNo) {
+                alert("客户编号不能为空！");
+                return;
+            }
+            if (!customer.kName) {
+                alert("姓名不能为空！");
+                return;
+            }
+            if (!customer.kTel) {
+                alert("电话不能为空！");
+                return;
+            }
+
+            // 5. 发送AJAX请求
+            $.ajax({
+                url: "/api/customer/update",
+                type: "PUT",
+                contentType: "application/json;charset=UTF-8",
+                data: JSON.stringify(customer),
+                dataType: "text",
+                success: function (res) {
+                    alert(res);
+                    $("#updateModal").modal("hide");
+                    loadAllCustomers(); // 刷新列表
+                },
+                error: function (xhr, status, err) {
+                    alert("更新失败：" + (err || xhr.responseText || xhr.statusText));
+                    console.error("更新失败详情：", xhr);
+                }
+            });
+        }
+
+        // 6. 删除客户
+        function deleteCustomer(kNo) {
+            kNo = kNo.trim();
+            console.log("删除客户编号：", kNo);
+            if (!kNo) {
+                alert("客户编号不能为空！");
+                return;
+            }
+            if (confirm("确定删除该客户吗？删除后不可恢复！")) {
+                $.ajax({
+                    url: `/api/customer/${kNo}`,
+                    type: "DELETE",
+                    dataType: "text",
+                    success: function (res) {
+                        alert(res);
+                        loadAllCustomers(); // 刷新列表
+                    },
+                    error: function (xhr, status, err) {
+                        alert("删除失败：" + (err || xhr.responseText || xhr.statusText));
+                        console.error("删除失败详情：", xhr);
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

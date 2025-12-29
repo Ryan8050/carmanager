@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>可购买车辆查询</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .car-card {
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #fff;
+            transition: box-shadow 0.3s;
+        }
+        .car-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .car-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .car-info {
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        .car-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 10px 0;
+        }
+        .search-panel {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <h2>可购买车辆查询</h2>
+        <hr>
+
+        <!-- 搜索面板 -->
+        <div class="search-panel">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="searchKeyword">搜索关键词</label>
+                        <input type="text" class="form-control" id="searchKeyword" placeholder="车辆编号、名称或厂商名称">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-primary btn-block" onclick="searchCars()">搜索</button>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-default btn-block" onclick="resetSearch()">重置</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 车辆列表 -->
+        <div class="row" id="carList">
+            <div class="col-md-12">
+                <div class="text-center">
+                    <h4>加载中...</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 下单模态框 -->
+    <div class="modal fade" id="orderModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">创建订单</h4>
+                </div>
+                <div class="modal-body">
+                    <form id="orderForm">
+                        <input type="hidden" id="orderCarNo" name="carNo">
+                        <input type="hidden" id="orderCsNo" name="csNo">
+                        <div class="form-group">
+                            <label>车辆信息</label>
+                            <p class="form-control-static" id="orderCarInfo">--</p>
+                        </div>
+                        <div class="form-group">
+                            <label>价格</label>
+                            <p class="form-control-static" id="orderPrice">¥0.00</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderAddress">订单地址</label>
+                            <input type="text" class="form-control" id="orderAddress" name="dAdd" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderDate">下单日期</label>
+                            <input type="date" class="form-control" id="orderDate" name="orderDate" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="submitOrder()">确认下单</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script>
+        let currentCustomerNo = null;
+        let allCars = [];
+
+        $(function() {
+            // 获取当前客户编号
+            $.get("/api/user/current", function(user) {
+                if (user && user.relNo) {
+                    currentCustomerNo = user.relNo;
+                    loadCars();
+                } else {
+                    alert('无法获取客户信息，请重新登录');
+                }
+            });
+
+            // 设置默认下单日期为今天
+            let today = new Date().toISOString().split('T')[0];
+            $('#orderDate').val(today);
+
+            // 搜索框回车事件
+            $('#searchKeyword').on('keypress', function(e) {
+                if (e.which === 13) {
+                    searchCars();
+                }
+            });
+        });
+
+        // 加载车辆列表
+        function loadCars() {
+            $('#carList').html('<div class="col-md-12"><div class="text-center"><h4>加载中...</h4></div></div>');
+            $.get("/api/role/customer/cars", function(cars) {
+                allCars = cars || [];
+                displayCars(allCars);
+            }).fail(function() {
+                $('#carList').html('<div class="col-md-12"><div class="alert alert-danger">车辆数据加载失败</div></div>');
+            });
+        }
+
+        // 显示车辆列表
+        function displayCars(cars) {
+            if (!cars || cars.length === 0) {
+                $('#carList').html('<div class="col-md-12"><div class="alert alert-info">暂无车辆数据</div></div>');
+                return;
+            }
+
+            let html = '';
+            cars.forEach(car => {
+                html += `
+                    <div class="col-md-4">
+                        <div class="car-card">
+                            <div class="car-name">${car.carName || car.CAR_NAME || '-'}</div>
+                            <div class="car-info">车辆编号：${car.carNo || car.CAR_NO || '-'}</div>
+                            <div class="car-info">厂商名称：${car.csName || car.CS_NAME || '-'}</div>
+                            <div class="car-price">¥${(car.price || car.PRICE || 0).toFixed(2)}</div>
+                            <button class="btn btn-primary btn-block" onclick="openOrderModal('${car.carNo || car.CAR_NO}', '${car.csNo || car.CS_NO}', '${car.carName || car.CAR_NAME}', ${car.price || car.PRICE || 0})">
+                                立即下单
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#carList').html(html);
+        }
+
+        // 搜索车辆
+        function searchCars() {
+            let keyword = $('#searchKeyword').val().trim().toLowerCase();
+            if (!keyword) {
+                displayCars(allCars);
+                return;
+            }
+
+            let filtered = allCars.filter(car => {
+                let carNo = (car.carNo || car.CAR_NO || '').toLowerCase();
+                let carName = (car.carName || car.CAR_NAME || '').toLowerCase();
+                let csName = (car.csName || car.CS_NAME || '').toLowerCase();
+                return carNo.includes(keyword) || carName.includes(keyword) || csName.includes(keyword);
+            });
+
+            displayCars(filtered);
+        }
+
+        // 重置搜索
+        function resetSearch() {
+            $('#searchKeyword').val('');
+            displayCars(allCars);
+        }
+
+        // 打开下单模态框
+        function openOrderModal(carNo, csNo, carName, price) {
+            $('#orderCarNo').val(carNo);
+            $('#orderCsNo').val(csNo);
+            $('#orderCarInfo').text(carName + ' (' + carNo + ')');
+            $('#orderPrice').text('¥' + price.toFixed(2));
+            $('#orderAddress').val('');
+            $('#orderModal').modal('show');
+        }
+
+        // 提交订单
+        function submitOrder() {
+            let orderData = {
+                carNo: $('#orderCarNo').val(),
+                csNo: $('#orderCsNo').val(),
+                kNo: currentCustomerNo,
+                dAdd: $('#orderAddress').val(),
+                orderDate: $('#orderDate').val()
+            };
+
+            if (!orderData.dAdd || !orderData.orderDate) {
+                alert('请填写订单地址和下单日期');
+                return;
+            }
+
+            $.post("/api/role/customer/createOrder", orderData, function(res) {
+                alert(res);
+                $('#orderModal').modal('hide');
+                // 刷新订单列表（如果在同一页面）
+                if (typeof refreshOrders === 'function') {
+                    refreshOrders();
+                }
+            }).fail(function(xhr) {
+                alert('下单失败: ' + (xhr.responseText || '服务器错误'));
+            });
+        }
+    </script>
+</body>
+</html>
+

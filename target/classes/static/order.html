@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单管理</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+        .container { margin-top: 20px; }
+        .search-bar { margin-bottom: 15px; }
+        .modal-body { padding: 20px; }
+        .table th { text-align: center; }
+        .table td { vertical-align: middle; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 搜索栏 + 新增按钮 -->
+        <div class="search-bar row">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text" id="searchKeyword" class="form-control" placeholder="输入订单号/客户编号/车辆编号搜索">
+                    <span class="input-group-btn">
+                        <button class="btn btn-primary" onclick="searchOrder()">搜索</button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <button class="btn btn-success" data-toggle="modal" data-target="#addModal">新增订单</button>
+            </div>
+        </div>
+
+        <!-- 订单列表表格 -->
+        <table class="table table-bordered table-hover">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>订单编号</th>
+                    <th>客户编号</th>
+                    <th>厂商编号</th>
+                    <th>车辆编号</th>
+                    <th>订车日期</th>
+                    <th>交车日期</th>
+                    <th>订单地址</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="orderTable">
+                <!-- JS动态渲染 -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 新增订单模态框 -->
+    <div class="modal fade" id="addModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    <h4 class="modal-title">新增订单</h4>
+                </div>
+                <form id="addForm" novalidate>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="addDNo">订单编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addDNo" name="dNo" required placeholder="如：D001">
+                        </div>
+                        <div class="form-group">
+                            <label for="addKNo">客户编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addKNo" name="kNo" required placeholder="如：KH001">
+                        </div>
+                        <div class="form-group">
+                            <label for="addCsNo">厂商编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addCsNo" name="csNo" required placeholder="如：CS001">
+                        </div>
+                        <div class="form-group">
+                            <label for="addCarNo">车辆编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addCarNo" name="carNo" required placeholder="如：CAR001">
+                        </div>
+                        <div class="form-group">
+                            <label for="addDData">订车日期 <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="addDData" name="dData" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addHData">交车日期 <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="addHData" name="hData" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addDAdd">订单地址 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addDAdd" name="dAdd" required placeholder="如：北京朝阳">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-success" onclick="addOrder()">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑订单模态框 -->
+    <div class="modal fade" id="updateModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    <h4 class="modal-title">编辑订单</h4>
+                </div>
+                <form id="updateForm" novalidate>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="updateDNo">订单编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateDNo" name="dNo" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateKNo">客户编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateKNo" name="kNo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateCsNo">厂商编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateCsNo" name="csNo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateCarNo">车辆编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateCarNo" name="carNo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateDData">订车日期 <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="updateDData" name="dData" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateHData">交车日期 <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="updateHData" name="hData" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateDAdd">订单地址 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateDAdd" name="dAdd" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="updateOrder()">保存修改</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(function () {
+            loadAllOrders();
+            $('form').on('submit', (e) => e.preventDefault());
+            // 日期校验：交车日期不能早于订车日期
+            $("#addDData, #addHData").on('change', checkDate);
+            $("#updateDData, #updateHData").on('change', checkDateUpdate);
+        });
+
+        // 日期校验（新增）
+        function checkDate() {
+            let dData = new Date($("#addDData").val());
+            let hData = new Date($("#addHData").val());
+            if (hData < dData) {
+                alert("交车日期不能早于订车日期！");
+                $("#addHData").val("");
+            }
+        }
+
+        // 日期校验（编辑）
+        function checkDateUpdate() {
+            let dData = new Date($("#updateDData").val());
+            let hData = new Date($("#updateHData").val());
+            if (hData < dData) {
+                alert("交车日期不能早于订车日期！");
+                $("#updateHData").val("");
+            }
+        }
+
+        // 加载所有订单
+        function loadAllOrders() {
+            $.get("/api/order/list", function (data) {
+                let html = "";
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        // 格式化日期
+                        let dData = item.dData ? new Date(item.dData).toLocaleDateString() : "";
+                        let hData = item.hData ? new Date(item.hData).toLocaleDateString() : "";
+                        html += `<tr>
+                            <td>${item.dNo || ""}</td>
+                            <td>${item.kNo || ""}</td>
+                            <td>${item.csNo || ""}</td>
+                            <td>${item.carNo || ""}</td>
+                            <td>${dData}</td>
+                            <td>${hData}</td>
+                            <td>${item.dAdd || ""}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="toUpdate('${item.dNo}')">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteOrder('${item.dNo}')">删除</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else {
+                    html = `<tr><td colspan="8" class="text-center">暂无订单数据</td></tr>`;
+                }
+                $("#orderTable").html(html);
+            }).fail((xhr) => alert("查询失败：" + xhr.responseText));
+        }
+
+        // 新增订单
+        function addOrder() {
+            let form = document.getElementById("addForm");
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            let order = {
+                dNo: $("#addDNo").val().trim(),
+                kNo: $("#addKNo").val().trim(),
+                csNo: $("#addCsNo").val().trim(),
+                carNo: $("#addCarNo").val().trim(),
+                dData: new Date($("#addDData").val()),
+                hData: new Date($("#addHData").val()),
+                dAdd: $("#addDAdd").val().trim()
+            };
+
+            $.ajax({
+                url: "/api/order/add",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(order),
+                success: (res) => {
+                    alert(res);
+                    $("#addModal").modal("hide");
+                    loadAllOrders();
+                    form.reset();
+                },
+                error: (xhr) => alert("新增失败：" + xhr.responseText)
+            });
+        }
+
+        // 搜索订单
+        function searchOrder() {
+            let keyword = $("#searchKeyword").val().trim();
+            if (!keyword) {
+                loadAllOrders();
+                return;
+            }
+
+            $.get("/api/order/search", { keyword }, function (data) {
+                let html = "";
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        let dData = item.dData ? new Date(item.dData).toLocaleDateString() : "";
+                        let hData = item.hData ? new Date(item.hData).toLocaleDateString() : "";
+                        html += `<tr>
+                            <td>${item.dNo || ""}</td>
+                            <td>${item.kNo || ""}</td>
+                            <td>${item.csNo || ""}</td>
+                            <td>${item.carNo || ""}</td>
+                            <td>${dData}</td>
+                            <td>${hData}</td>
+                            <td>${item.dAdd || ""}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="toUpdate('${item.dNo}')">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteOrder('${item.dNo}')">删除</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else {
+                    html = `<tr><td colspan="8" class="text-center">未找到匹配数据</td></tr>`;
+                }
+                $("#orderTable").html(html);
+            }).fail((xhr) => alert("搜索失败：" + xhr.responseText));
+        }
+
+        // 回显编辑数据
+        function toUpdate(dNo) {
+            $.get(`/api/order/${dNo}`, function (data) {
+                $("#updateDNo").val(data.dNo || "");
+                $("#updateKNo").val(data.kNo || "");
+                $("#updateCsNo").val(data.csNo || "");
+                $("#updateCarNo").val(data.carNo || "");
+                // 格式化日期为yyyy-MM-dd
+                let dData = data.dData ? new Date(data.dData).toISOString().split("T")[0] : "";
+                let hData = data.hData ? new Date(data.hData).toISOString().split("T")[0] : "";
+                $("#updateDData").val(dData);
+                $("#updateHData").val(hData);
+                $("#updateDAdd").val(data.dAdd || "");
+                $("#updateModal").modal("show");
+            }).fail((xhr) => alert("获取数据失败：" + xhr.responseText));
+        }
+
+        // 更新订单（补全截断的部分）
+        function updateOrder() {
+            let form = document.getElementById("updateForm");
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            let order = {
+                dNo: $("#updateDNo").val().trim(),
+                kNo: $("#updateKNo").val().trim(),
+                csNo: $("#updateCsNo").val().trim(),
+                carNo: $("#updateCarNo").val().trim(),
+                dData: new Date($("#updateDData").val()),
+                hData: new Date($("#updateHData").val()),
+                dAdd: $("#updateDAdd").val().trim()
+            };
+
+            $.ajax({
+                url: "/api/order/update",
+                type: "PUT",
+                contentType: "application/json",
+                data: JSON.stringify(order),
+                success: (res) => {
+                    alert(res);
+                    $("#updateModal").modal("hide");
+                    loadAllOrders();
+                },
+                error: (xhr) => alert("更新失败：" + xhr.responseText)
+            });
+        }
+
+        // 删除订单
+        function deleteOrder(dNo) {
+            if (confirm("确定删除该订单吗？")) {
+                $.ajax({
+                    url: `/api/order/${dNo}`,
+                    type: "DELETE",
+                    success: (res) => {
+                        alert(res);
+                        loadAllOrders();
+                    },
+                    error: (xhr) => alert("删除失败：" + xhr.responseText)
+                });
+            }
+        }
+    </script>
+</body>
+</html>

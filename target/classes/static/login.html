@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>系统登录</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <style>
+        .login-container { margin-top: 100px; max-width: 400px; }
+        .form-group { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<div class="container login-container">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title text-center">汽车管理系统 - 登录</h3>
+        </div>
+        <div class="panel-body">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="userId">用户名</label>
+                    <input type="text" class="form-control" id="userId" name="userId" required placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" class="form-control" id="password" name="password" required placeholder="请输入密码">
+                </div>
+                <button type="button" class="btn btn-primary btn-block" onclick="login()">登录</button>
+            </form>
+            <div class="text-center" style="margin-top: 15px; color: red;" id="errorMsg"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 登录核心函数：改为POST请求，匹配后端接口
+function login() {
+    let userId = $("#userId").val().trim();
+    let password = $("#password").val().trim();
+    if (!userId || !password) {
+        $("#errorMsg").text("用户名和密码不能为空");
+        return;
+    }
+
+    // 核心修改：使用 $.ajax 并添加 xhrFields
+    $.ajax({
+        url: "/api/user/login",
+        type: "POST",
+        data: { userId: userId, password: password },
+        // 关键配置：允许此请求携带凭证（Cookie）
+        xhrFields: {
+            withCredentials: true
+        },
+        success: function (res) {
+            if (res.startsWith("登录成功")) {
+                // 登录成功，跳转首页
+                window.location.href = "index.html";
+            } else {
+                // 登录失败显示错误信息
+                $("#errorMsg").text(res);
+            }
+        },
+        error: function (xhr) {
+            // 网络错误或后端异常处理
+            let errorMsg = xhr.responseText || "服务器异常，请重试";
+            $("#errorMsg").text("登录失败：" + errorMsg);
+        }
+    });
+}
+
+// 可选：添加回车登录功能（优化体验）
+$(function() {
+    $("input").keydown(function(event) {
+        if (event.keyCode === 13) {
+            login();
+        }
+    });
+});
+</script>
+</body>
+</html>

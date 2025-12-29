@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>厂商管理</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+        .container { margin-top: 20px; }
+        .search-bar { margin-bottom: 15px; }
+        .modal-body { padding: 20px; }
+        .table th { text-align: center; }
+        .table td { vertical-align: middle; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 搜索栏 + 新增按钮 -->
+        <div class="search-bar row">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text" id="searchKeyword" class="form-control" placeholder="输入厂商编号/名称搜索">
+                    <span class="input-group-btn">
+                        <button class="btn btn-primary" onclick="searchManufacturer()">搜索</button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <button class="btn btn-success" data-toggle="modal" data-target="#addModal">新增厂商</button>
+            </div>
+        </div>
+
+        <!-- 厂商列表表格 -->
+        <table class="table table-bordered table-hover">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>厂商编号</th>
+                    <th>厂商名称</th>
+                    <th>厂商地址</th>
+                    <th>生产总数</th>
+                    <th>进货价(元)</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="manufacturerTable">
+                <!-- JS动态渲染 -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 新增厂商模态框 -->
+    <div class="modal fade" id="addModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    <h4 class="modal-title">新增厂商</h4>
+                </div>
+                <form id="addForm" novalidate>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="addCsNo">厂商编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addCsNo" name="csNo" required placeholder="如：CS001">
+                        </div>
+                        <div class="form-group">
+                            <label for="addCsName">厂商名称 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addCsName" name="csName" required placeholder="如：比亚迪汽车">
+                        </div>
+                        <div class="form-group">
+                            <label for="addCsAdd">厂商地址 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addCsAdd" name="csAdd" required placeholder="如：深圳">
+                        </div>
+                        <div class="form-group">
+                            <label for="addCarAmount">生产总数 <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="addCarAmount" name="carAmount" min="0" required placeholder="如：5000">
+                        </div>
+                        <div class="form-group">
+                            <label for="addIntPrice">进货价(元) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="addIntPrice" name="intPrice" min="0" step="0.01" required placeholder="如：80000.0">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-success" onclick="addManufacturer()">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑厂商模态框 -->
+    <div class="modal fade" id="updateModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    <h4 class="modal-title">编辑厂商</h4>
+                </div>
+                <form id="updateForm" novalidate>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="updateCsNo">厂商编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateCsNo" name="csNo" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateCsName">厂商名称 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateCsName" name="csName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateCsAdd">厂商地址 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateCsAdd" name="csAdd" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateCarAmount">生产总数 <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="updateCarAmount" name="carAmount" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateIntPrice">进货价(元) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="updateIntPrice" name="intPrice" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="updateManufacturer()">保存修改</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(function () {
+            loadAllManufacturers();
+            $('form').on('submit', (e) => e.preventDefault());
+        });
+
+        // 加载所有厂商
+        function loadAllManufacturers() {
+            $.get("/api/manufacturer/list", function (data) {
+                let html = "";
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        html += `<tr>
+                            <td>${item.csNo || ""}</td>
+                            <td>${item.csName || ""}</td>
+                            <td>${item.csAdd || ""}</td>
+                            <td>${item.carAmount || 0}</td>
+                            <td>${item.intPrice ? item.intPrice.toFixed(2) : "0.00"}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="toUpdate('${item.csNo}')">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteManufacturer('${item.csNo}')">删除</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else {
+                    html = `<tr><td colspan="6" class="text-center">暂无厂商数据</td></tr>`;
+                }
+                $("#manufacturerTable").html(html);
+            }).fail((xhr) => alert("查询失败：" + xhr.responseText));
+        }
+
+        // 新增厂商
+        function addManufacturer() {
+            let form = document.getElementById("addForm");
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            let manufacturer = {
+                csNo: $("#addCsNo").val().trim(),
+                csName: $("#addCsName").val().trim(),
+                csAdd: $("#addCsAdd").val().trim(),
+                carAmount: parseInt($("#addCarAmount").val()),
+                intPrice: parseFloat($("#addIntPrice").val())
+            };
+
+            $.ajax({
+                url: "/api/manufacturer/add",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(manufacturer),
+                success: (res) => {
+                    alert(res);
+                    $("#addModal").modal("hide");
+                    loadAllManufacturers();
+                    form.reset();
+                },
+                error: (xhr) => alert("新增失败：" + xhr.responseText)
+            });
+        }
+
+        // 搜索厂商
+        function searchManufacturer() {
+            let keyword = $("#searchKeyword").val().trim();
+            if (!keyword) {
+                loadAllManufacturers();
+                return;
+            }
+
+            $.get("/api/manufacturer/search", { keyword }, function (data) {
+                let html = "";
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        html += `<tr>
+                            <td>${item.csNo || ""}</td>
+                            <td>${item.csName || ""}</td>
+                            <td>${item.csAdd || ""}</td>
+                            <td>${item.carAmount || 0}</td>
+                            <td>${item.intPrice ? item.intPrice.toFixed(2) : "0.00"}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="toUpdate('${item.csNo}')">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteManufacturer('${item.csNo}')">删除</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else {
+                    html = `<tr><td colspan="6" class="text-center">未找到匹配数据</td></tr>`;
+                }
+                $("#manufacturerTable").html(html);
+            }).fail((xhr) => alert("搜索失败：" + xhr.responseText));
+        }
+
+        // 回显编辑数据
+        function toUpdate(csNo) {
+            $.get(`/api/manufacturer/${csNo}`, function (data) {
+                $("#updateCsNo").val(data.csNo || "");
+                $("#updateCsName").val(data.csName || "");
+                $("#updateCsAdd").val(data.csAdd || "");
+                $("#updateCarAmount").val(data.carAmount || 0);
+                $("#updateIntPrice").val(data.intPrice || 0);
+                $("#updateModal").modal("show");
+            }).fail((xhr) => alert("获取数据失败：" + xhr.responseText));
+        }
+
+        // 更新厂商
+        function updateManufacturer() {
+            let form = document.getElementById("updateForm");
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            let manufacturer = {
+                csNo: $("#updateCsNo").val().trim(),
+                csName: $("#updateCsName").val().trim(),
+                csAdd: $("#updateCsAdd").val().trim(),
+                carAmount: parseInt($("#updateCarAmount").val()),
+                intPrice: parseFloat($("#updateIntPrice").val())
+            };
+
+            $.ajax({
+                url: "/api/manufacturer/update",
+                type: "PUT",
+                contentType: "application/json",
+                data: JSON.stringify(manufacturer),
+                success: (res) => {
+                    alert(res);
+                    $("#updateModal").modal("hide");
+                    loadAllManufacturers();
+                },
+                error: (xhr) => alert("更新失败：" + xhr.responseText)
+            });
+        }
+
+        // 删除厂商
+        function deleteManufacturer(csNo) {
+            if (confirm("确定删除该厂商吗？")) {
+                $.ajax({
+                    url: `/api/manufacturer/${csNo}`,
+                    type: "DELETE",
+                    success: (res) => {
+                        alert(res);
+                        loadAllManufacturers();
+                    },
+                    error: (xhr) => alert("删除失败：" + xhr.responseText)
+                });
+            }
+        }
+    </script>
+</body>
+</html>

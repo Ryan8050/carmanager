@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.carmanager.mapper.WarehouseMapper">
+
+    <!-- 1. 关联查询所有库存（核心修复：调整CAR表关联逻辑，不依赖CS表） -->
+    <select id="findAllInventory" resultType="com.example.carmanager.entity.Inventory">
+        SELECT
+            c.CAR_NO AS carNo,          -- 车辆编号
+            c.CAR_NAME AS carName,      -- 车辆名称
+            cs.CS_NO AS csNo,           -- 厂商编号（为空时显示null，不影响车辆信息）
+            cs.CS_NAME AS csName,       -- 厂商名称（为空时显示null，不影响车辆信息）
+            ck.CK_NO AS ckNo,           -- 仓库编号
+            ck.REMAIN_AMOUNT AS remainAmount -- 库存数量
+        FROM CK ck
+        <!-- 修复：直接用仓库的CS_NO关联车辆的CS_NO，跳过CS表中间层，避免CAR.CS_NO为null时关联失败 -->
+        LEFT JOIN CAR c ON ck.CS_NO = c.CS_NO 
+        <!-- 保留CS表关联（用于显示厂商信息，为空不影响车辆信息） -->
+        LEFT JOIN CS cs ON ck.CS_NO = cs.CS_NO
+        WHERE ck.CK_NO IS NOT NULL
+    </select>
+
+    <!-- 2. 检查指定车辆-仓库的库存（同步调整关联逻辑） -->
+    <select id="findStockByCarAndWarehouse" resultType="com.example.carmanager.entity.Inventory">
+        SELECT
+            c.CAR_NO AS carNo,
+            ck.CK_NO AS ckNo,
+            ck.REMAIN_AMOUNT AS remainAmount
+        FROM CK ck
+        LEFT JOIN CAR c ON ck.CS_NO = c.CS_NO  -- 同上面修复逻辑
+        WHERE c.CAR_NO = #{carNo} AND ck.CK_NO = #{ckNo}
+    </select>
+
+</mapper>

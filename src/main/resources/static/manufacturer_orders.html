@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>订单查询</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .search-panel {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <h2>订单查询</h2>
+        <hr>
+
+        <!-- 搜索面板 -->
+        <div class="search-panel">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="searchKeyword">搜索关键词</label>
+                        <input type="text" class="form-control" id="searchKeyword" placeholder="订单号、客户编号或车辆编号">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-primary btn-block" onclick="searchOrders()">搜索</button>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-default btn-block" onclick="resetSearch()">重置</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 订单列表 -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel panel-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">订单列表
+                            <button class="btn btn-xs btn-default pull-right" onclick="refreshOrders()">
+                                <span class="glyphicon glyphicon-refresh"></span> 刷新
+                            </button>
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover" id="orderTable">
+                                <thead>
+                                    <tr>
+                                        <th>订单号</th>
+                                        <th>客户编号</th>
+                                        <th>车辆编号</th>
+                                        <th>车辆名称</th>
+                                        <th>下单日期</th>
+                                        <th>交货日期</th>
+                                        <th>状态</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        let allOrders = [];
+
+        $(function() {
+            refreshOrders();
+            
+            // 搜索框回车事件
+            $('#searchKeyword').on('keypress', function(e) {
+                if (e.which === 13) {
+                    searchOrders();
+                }
+            });
+        });
+
+        function refreshOrders() {
+            $('#orderTable tbody').html('<tr><td colspan="7" class="text-center">加载中...</td></tr>');
+            $.get("/api/manufacturer/myOrders", function(orders) {
+                allOrders = orders || [];
+                displayOrders(allOrders);
+            }).fail(function() {
+                $('#orderTable tbody').html('<tr><td colspan="7" class="text-center text-danger">订单数据加载失败</td></tr>');
+            });
+        }
+
+        function displayOrders(orders) {
+            let rows = '';
+            if (orders && orders.length > 0) {
+                orders.forEach(order => {
+                    let status = order.deliveryDate ? 
+                        '<span class="label label-success">已交货</span>' : 
+                        '<span class="label label-warning">待处理</span>';
+                    
+                    rows += `
+                        <tr>
+                            <td>${order.dNo || '-'}</td>
+                            <td>${order.kNo || '-'}</td>
+                            <td>${order.carNo || '-'}</td>
+                            <td>${order.carName || '-'}</td>
+                            <td>${order.orderDate ? new Date(order.orderDate).toLocaleDateString() : '-'}</td>
+                            <td>${order.deliveryDate ? new Date(order.deliveryDate).toLocaleDateString() : '待定'}</td>
+                            <td>${status}</td>
+                        </tr>
+                    `;
+                });
+            } else {
+                rows = '<tr><td colspan="7" class="text-center">暂无订单数据</td></tr>';
+            }
+            $('#orderTable tbody').html(rows);
+        }
+
+        function searchOrders() {
+            let keyword = $('#searchKeyword').val().trim().toLowerCase();
+            if (!keyword) {
+                displayOrders(allOrders);
+                return;
+            }
+
+            let filtered = allOrders.filter(order => {
+                let dNo = (order.dNo || '').toLowerCase();
+                let kNo = (order.kNo || '').toLowerCase();
+                let carNo = (order.carNo || '').toLowerCase();
+                return dNo.includes(keyword) || kNo.includes(keyword) || carNo.includes(keyword);
+            });
+
+            displayOrders(filtered);
+        }
+
+        function resetSearch() {
+            $('#searchKeyword').val('');
+            displayOrders(allOrders);
+        }
+    </script>
+</body>
+</html>
+

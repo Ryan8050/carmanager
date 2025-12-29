@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>车辆管理</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+        .container { margin-top: 20px; }
+        .search-bar { margin-bottom: 15px; }
+        .modal-body { padding: 20px; }
+        .table th { text-align: center; }
+        .table td { vertical-align: middle; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 搜索栏 + 新增按钮 -->
+        <div class="search-bar row">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text" id="searchKeyword" class="form-control" placeholder="输入车辆编号/名称/厂商编号搜索">
+                    <span class="input-group-btn">
+                        <button class="btn btn-primary" onclick="searchCar()">搜索</button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <button class="btn btn-success" data-toggle="modal" data-target="#addModal">新增车辆</button>
+            </div>
+        </div>
+
+        <!-- 车辆列表表格 -->
+        <table class="table table-bordered table-hover">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>车辆编号</th>
+                    <th>车辆名称</th>
+                    <th>厂商编号</th>
+                    <th>售价(元)</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="carTable">
+                <!-- JS动态渲染 -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 新增车辆模态框 -->
+    <div class="modal fade" id="addModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    <h4 class="modal-title">新增车辆</h4>
+                </div>
+                <form id="addForm" novalidate>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="addCarNo">车辆编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addCarNo" name="carNo" required placeholder="如：CAR001">
+                        </div>
+                        <div class="form-group">
+                            <label for="addCarName">车辆名称 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addCarName" name="carName" required placeholder="如：比亚迪秦PLUS">
+                        </div>
+                        <div class="form-group">
+                            <label for="addCsNo">厂商编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addCsNo" name="csNo" required placeholder="如：CS001（需匹配厂商表）">
+                        </div>
+                        <div class="form-group">
+                            <label for="addPrice">售价(元) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="addPrice" name="price" min="0" step="0.01" required placeholder="如：129800.0">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-success" onclick="addCar()">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑车辆模态框 -->
+    <div class="modal fade" id="updateModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    <h4 class="modal-title">编辑车辆</h4>
+                </div>
+                <form id="updateForm" novalidate>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="updateCarNo">车辆编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateCarNo" name="carNo" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateCarName">车辆名称 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateCarName" name="carName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateCsNo">厂商编号 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="updateCsNo" name="csNo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updatePrice">售价(元) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="updatePrice" name="price" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" onclick="updateCar()">保存修改</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(function () {
+            loadAllCars();
+            $('form').on('submit', (e) => e.preventDefault());
+        });
+
+        // 加载所有车辆
+        function loadAllCars() {
+            $.get("/api/car/list", function (data) {
+                let html = "";
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        html += `<tr>
+                            <td>${item.carNo || ""}</td>
+                            <td>${item.carName || ""}</td>
+                            <td>${item.csNo || ""}</td>
+                            <td>${item.price ? item.price.toFixed(2) : "0.00"}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="toUpdate('${item.carNo}')">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCar('${item.carNo}')">删除</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else {
+                    html = `<tr><td colspan="5" class="text-center">暂无车辆数据</td></tr>`;
+                }
+                $("#carTable").html(html);
+            }).fail((xhr) => alert("查询失败：" + xhr.responseText));
+        }
+
+        // 新增车辆
+        function addCar() {
+            let form = document.getElementById("addForm");
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            let car = {
+                carNo: $("#addCarNo").val().trim(),
+                carName: $("#addCarName").val().trim(),
+                csNo: $("#addCsNo").val().trim(),
+                price: parseFloat($("#addPrice").val())
+            };
+
+            $.ajax({
+                url: "/api/car/add",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(car),
+                success: (res) => {
+                    alert(res);
+                    $("#addModal").modal("hide");
+                    loadAllCars();
+                    form.reset();
+                },
+                error: (xhr) => alert("新增失败：" + xhr.responseText)
+            });
+        }
+
+        // 搜索车辆
+        function searchCar() {
+            let keyword = $("#searchKeyword").val().trim();
+            if (!keyword) {
+                loadAllCars();
+                return;
+            }
+
+            $.get("/api/car/search", { keyword }, function (data) {
+                let html = "";
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        html += `<tr>
+                            <td>${item.carNo || ""}</td>
+                            <td>${item.carName || ""}</td>
+                            <td>${item.csNo || ""}</td>
+                            <td>${item.price ? item.price.toFixed(2) : "0.00"}</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="toUpdate('${item.carNo}')">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCar('${item.carNo}')">删除</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else {
+                    html = `<tr><td colspan="5" class="text-center">未找到匹配数据</td></tr>`;
+                }
+                $("#carTable").html(html);
+            }).fail((xhr) => alert("搜索失败：" + xhr.responseText));
+        }
+
+        // 回显编辑数据
+        function toUpdate(carNo) {
+            $.get(`/api/car/${carNo}`, function (data) {
+                $("#updateCarNo").val(data.carNo || "");
+                $("#updateCarName").val(data.carName || "");
+                $("#updateCsNo").val(data.csNo || "");
+                $("#updatePrice").val(data.price || 0);
+                $("#updateModal").modal("show");
+            }).fail((xhr) => alert("获取数据失败：" + xhr.responseText));
+        }
+
+        // 更新车辆
+        function updateCar() {
+            let form = document.getElementById("updateForm");
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            let car = {
+                carNo: $("#updateCarNo").val().trim(),
+                carName: $("#updateCarName").val().trim(),
+                csNo: $("#updateCsNo").val().trim(),
+                price: parseFloat($("#updatePrice").val())
+            };
+
+            $.ajax({
+                url: "/api/car/update",
+                type: "PUT",
+                contentType: "application/json",
+                data: JSON.stringify(car),
+                success: (res) => {
+                    alert(res);
+                    $("#updateModal").modal("hide");
+                    loadAllCars();
+                },
+                error: (xhr) => alert("更新失败：" + xhr.responseText)
+            });
+        }
+
+        // 删除车辆
+        function deleteCar(carNo) {
+            if (confirm("确定删除该车辆吗？")) {
+                $.ajax({
+                    url: `/api/car/${carNo}`,
+                    type: "DELETE",
+                    success: (res) => {
+                        alert(res);
+                        loadAllCars();
+                    },
+                    error: (xhr) => alert("删除失败：" + xhr.responseText)
+                });
+            }
+        }
+    </script>
+</body>
+</html>

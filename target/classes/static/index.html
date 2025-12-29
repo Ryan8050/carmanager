@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>汽车管理系统</title>
+    <!-- 引入Bootstrap CSS用于快速布局和美化 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入jQuery -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .sidebar {
+            width: 220px;
+            background-color: #2c3e50;
+            color: white;
+            padding-top: 20px;
+            flex-shrink: 0; /* 防止侧边栏被压缩 */
+        }
+        .sidebar .list-group-item {
+            background-color: #34495e;
+            color: #ecf0f1;
+            border: none;
+            border-radius: 0;
+            transition: background-color 0.3s;
+        }
+        .sidebar .list-group-item:hover, .sidebar .list-group-item.active {
+            background-color: #1abc9c;
+            color: white;
+        }
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background-color: #3498db;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header h3 {
+            margin: 0;
+        }
+        .content-wrapper {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto; /* 内容过多时滚动 */
+        }
+        #contentContainer {
+            border: 1px solid #ddd;
+            padding: 20px;
+            min-height: 400px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 左侧边栏：用于显示菜单 -->
+    <div class="sidebar">
+        <div id="menuContainer" class="list-group">
+            <!-- 菜单将由JS动态生成 -->
+        </div>
+    </div>
+
+    <!-- 右侧主内容区域 -->
+    <div class="main-content">
+        <!-- 顶部标题栏 -->
+        <div class="header">
+            <h3>汽车管理系统</h3>
+            <div>
+                <span id="userInfo"></span>
+                <button class="btn btn-default btn-sm" onclick="logout()">退出登录</button>
+            </div>
+        </div>
+
+        <!-- 主内容显示区 -->
+        <div class="content-wrapper">
+            <div id="contentContainer">
+                <!-- 初始内容或加载的页面将显示在这里 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入Bootstrap JS (虽然本例中未直接使用，但建议保留) -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <script>
+        // 全局配置：所有AJAX请求都携带Cookie，以维持Session
+        $.ajaxSetup({
+            xhrFields: {
+                withCredentials: true
+            }
+        });
+
+        // 页面加载完成后执行
+        $(function () {
+            checkLoginStatus();
+        });
+
+        /**
+         * 1. 检查登录状态，如果未登录则跳转到登录页
+         */
+        function checkLoginStatus() {
+            $.get("/api/user/current", function (user) {
+                // 如果获取不到用户信息或用户角色，说明未登录或登录失效
+                if (!user || !user.role) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                // 登录成功，显示用户信息并根据角色渲染菜单
+                $("#userInfo").text("当前用户：" + user.userId + " (" + user.role + ")");
+                renderMenu(user.role, user.relNo);
+
+            }).fail(function () {
+                // 请求失败（例如401未授权），也认为是未登录
+                window.location.href = "login.html";
+            });
+        }
+
+        /**
+         * 2. 根据用户角色动态渲染菜单
+         * @param {string} role - 用户角色 (ADMIN, WAREHOUSE, MANUFACTURER, CUSTOMER)
+         * @param {string} relNo - 关联编号 (如客户号kNo, 厂商号csNo)
+         */
+        function renderMenu(role, relNo) {
+            let menuHtml = "";
+
+            // 根据不同角色生成不同的菜单
+            switch (role) {
+                case "ADMIN":
+                    menuHtml = `
+                        <a href="javascript:loadPage('customer.html')" class="list-group-item">客户管理</a>
+                        <a href="javascript:loadPage('car.html')" class="list-group-item">车辆管理</a>
+                        <a href="javascript:loadPage('manufacturer.html')" class="list-group-item">制造商管理</a>
+                        <a href="javascript:loadPage('warehouse.html')" class="list-group-item">仓库管理</a>
+                        <a href="javascript:loadPage('sales.html')" class="list-group-item">销售管理</a>
+                        <a href="javascript:loadPage('order.html')" class="list-group-item">订单管理</a>
+                    `;
+                    // 默认加载概览页
+                    loadPage('customer.html');
+                    break;
+
+                case "WAREHOUSE":
+                    menuHtml = `
+                        <a href="javascript:loadPage('warehouse_manager.html')" class="list-group-item active">仓库管理视图</a>
+                        <a href="javascript:loadPage('manufacturer.html')" class="list-group-item">厂商基本信息</a>
+                        <a href="javascript:loadPage('car.html')" class="list-group-item">车辆基本信息</a>
+                    `;
+                    // 默认加载仓库管理视图
+                    loadPage('warehouse_manager.html');
+                    break;
+
+                case "MANUFACTURER":
+                    menuHtml = `
+                        <a href="javascript:loadPage('manufacturer_dashboard.html')" class="list-group-item active">厂商仪表板</a>
+                        <a href="javascript:loadPage('manufacturer_sales.html')" class="list-group-item">销售统计</a>
+                        <a href="javascript:loadPage('manufacturer_inventory.html')" class="list-group-item">库存分布</a>
+                        <a href="javascript:loadPage('manufacturer_orders.html')" class="list-group-item">订单查询</a>
+                    `;
+                    // 默认加载厂商仪表板
+                    loadPage('manufacturer_dashboard.html');
+                    break;
+
+                // --- 改造后的 CUSTOMER 逻辑 ---
+                case "CUSTOMER":
+                    menuHtml = `
+                        <a href="javascript:loadPage('customer_personal.html')" class="list-group-item active">个人信息与订单</a>
+                        <a href="javascript:loadPage('customer_cars.html')" class="list-group-item">可购买车辆查询</a>
+                    `;
+                    // 默认加载个人信息
+                    loadPage('customer_personal.html');
+                    break;
+                
+                
+                default:
+                    menuHtml = `<a href="#" class="list-group-item">未知角色，无菜单</a>`;
+                    $("#contentContainer").html("<h2>未知的用户角色，无法显示内容。</h2>");
+            }
+
+            $("#menuContainer").html(menuHtml);
+        }
+
+        /**
+         * 3. 在主内容区域加载指定的页面
+         * @param {string} page - 页面路径 (例如: 'customer.html')
+         */
+        function loadPage(page) {
+            console.log("正在加载页面: " + page);
+            // 移除所有菜单项的active状态，然后为当前点击的菜单项添加active状态
+            $("#menuContainer .list-group-item").removeClass("active");
+            $(`#menuContainer a[href="javascript:loadPage('${page}')"]`).addClass("active");
+            
+            // 显示加载提示
+            $("#contentContainer").html("<div class='text-center'><h3>加载中...</h3></div>");
+            
+            // 使用jQuery的load方法加载页面内容
+            $("#contentContainer").load(page, function(response, status, xhr) {
+                if (status == "error") {
+                    var msg = "加载页面失败: ";
+                    $("#contentContainer").html(msg + xhr.status + " " + xhr.statusText);
+                }
+            });
+        }
+
+        /**
+         * 4. 退出登录
+         */
+        function logout() {
+            $.get("/api/user/logout", function () {
+                window.location.href = "login.html";
+            });
+        }
+
+        // --- 以下是各角色专属的内容加载函数 ---
+
+        // 厂商管理员专属函数
+        function loadManufacturerDashboard(csNo) {
+            loadPageWithParam('manufacturer_dashboard.html', { csNo: csNo }, "javascript:loadManufacturerDashboard('" + csNo + "')");
+        }
+        function loadManufacturerSales(csNo) {
+            loadPageWithParam('manufacturer_sales.html', { csNo: csNo }, "javascript:loadManufacturerSales('" + csNo + "')");
+        }
+        function loadManufacturerInventory(csNo) {
+            loadPageWithParam('manufacturer_inventory.html', { csNo: csNo }, "javascript:loadManufacturerInventory('" + csNo + "')");
+        }
+        function loadManufacturerOrders(csNo) {
+            loadPageWithParam('manufacturer_orders.html', { csNo: csNo }, "javascript:loadManufacturerOrders('" + csNo + "')");
+        }
+
+        // 客户专属函数
+        function loadPersonalInfo(kNo) {
+            loadPageWithParam('customer_personal.html', { kNo: kNo }, "javascript:loadPersonalInfo('" + kNo + "')");
+        }
+        function loadAvailableCars() {
+            loadPage('customer_cars.html');
+        }
+
+        /**
+         * 辅助函数：加载带参数的页面
+         */
+        function loadPageWithParam(page, params, activeHref) {
+            console.log("正在加载带参数页面: " + page, params);
+            $("#menuContainer .list-group-item").removeClass("active");
+            $(`#menuContainer a[href="${activeHref}"]`).addClass("active");
+            $("#contentContainer").html("<div class='text-center'><h3>加载中...</h3></div>");
+            $("#contentContainer").load(page, params, function(response, status, xhr) {
+                if (status == "error") {
+                    var msg = "加载页面失败: ";
+                    $("#contentContainer").html(msg + xhr.status + " " + xhr.statusText);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

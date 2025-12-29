@@ -1,0 +1,56 @@
+# 服务器配置
+server:
+  port: 8080 # 项目运行端口，避免冲突可改为8081/8082
+
+# 数据库连接配置（核心：修改为你的openGauss/PostgreSQL信息）
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    # 格式：jdbc:postgresql://数据库IP:端口/数据库名
+    url: jdbc:postgresql://192.168.56.108:26000/carmanager
+    username: ryan  # 你的数据库用户名
+    password: ryan@123  # 你的数据库密码
+    # 数据库连接池优化（解决卡顿/连接超时）
+    hikari:
+      maximum-pool-size: 10  # 最大连接数（默认5，提升并发）
+      minimum-idle: 3        # 最小空闲连接
+      connection-timeout: 3000  # 连接超时时间（3秒，快速失败）
+      idle-timeout: 600000    # 空闲连接超时（10分钟）
+      max-lifetime: 1800000   # 连接最大生命周期（30分钟）
+  # 跨域配置（前端调用接口必备）
+  web:
+    cors:
+      allowed-origins: "*"        # 允许所有域名跨域
+      allowed-methods: GET,POST,PUT,DELETE,OPTIONS  # 允许的请求方法
+      allowed-headers: "*"        # 允许所有请求头
+
+# MyBatis配置（实体类与数据库字段映射）
+mybatis:
+  # 配置MyBatis扫描XML映射文件的路径
+  # classpath:mapper/*.xml 表示扫描 resources/mapper/ 目录下所有的 .xml 文件
+  mapper-locations: classpath:mapper/*.xml
+  
+  type-aliases-package: com.example.carmanager.entity  # 实体类包路径
+  configuration:
+    map-underscore-to-camel-case: true  # 下划线字段自动映射为驼峰命名（如k_no→kNo）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 打印MyBatis执行的SQL
+
+# 日志核心配置（生成car-manager.log文件）
+logging:
+  # 日志级别配置（按需调整，DEBUG会输出更多细节）
+  level:
+    root: INFO  # 全局日志级别（INFO：常规日志，WARN：警告，ERROR：错误，DEBUG：调试）
+    com.example.carmanager: INFO  # 项目业务代码日志级别
+    com.example.carmanager.mapper: DEBUG  # Mapper层日志级别（DEBUG可看到执行的SQL语句，排查数据库问题）
+    org.springframework.web: INFO  # Spring Web层日志级别
+    com.zaxxer.hikari: INFO  # 数据库连接池日志级别
+  # 日志文件配置（生成car-manager.log）
+  file:
+    name: ./car-manager.log  # 日志文件路径：项目根目录下的car-manager.log
+    max-size: 100MB          # 单个日志文件最大100MB
+    max-history: 7           # 保留7天的日志文件（自动切割）
+    total-size-cap: 1GB      # 日志文件总大小上限1GB（避免占满磁盘）
+  # 日志格式配置（控制台+文件统一格式，易读）
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"  # 控制台日志格式
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"      # 文件日志格式
